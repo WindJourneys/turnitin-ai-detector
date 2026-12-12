@@ -1,0 +1,891 @@
+{
+  "title": "Turnitin AI Detector: Free Pre-Submission Check",
+  "description": "Check your English draft locally in your browser before you submit. Get an independent AI-writing risk score, sentence highlights and clear revision tips.",
+  "brandName": "Turnitin AI Detector",
+  "domain": "turnitin-ai-detector.shipsite-preview.dev",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Turnitin AI Detector: Free Pre-Submission Check",
+    "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "AI Detector",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "2e80162005059e7c79e15ecc921bccbcd35995cf17e35380b23d04a9c4cca31b",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:b07128037023acf8ec5b4a3f95f66f38f712b134ad396780cdd6b5ff5a264186",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Turnitin AI Detector Pricing: Free, Pro & Studio",
+    "description": "Compare free browser-based draft checks with Pro and Studio plans for longer documents, PDF and Word uploads, and PDF reports. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "55ea533918526a10d710f21d4d71b2578f0443a58f98e629dcbc3fd73d769068",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:841781323912342c8b68bc744a6f1fd16629267ea2d9d3e8627c0790e32c2e2d",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact Turnitin AI Detector | Support & Feedback",
+    "description": "Questions about a score, a paid plan, billing, or your data? Send a message to Turnitin AI Detector and see what to include so we can help.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact Turnitin AI Detector | Support & Feedback",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "541fcc104188e2c6ca620157a195e1d9e8c9beecf750317e1c1b2e1e2ed59ef7",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:87d73dfd3b6542df68af1ed3f5b31693b7bdac83e2c24deb3b948076866dbfed",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy | Turnitin AI Detector",
+    "description": "How Turnitin AI Detector handles your drafts, account details, uploaded files, and cookies, including what stays in your browser and how to request deletion.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy Policy | Turnitin AI Detector",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/privacy/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "9adb2de283e72a83a2b877c50dd2019df5487097358d91cd35abdaaaf3d34975",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:0a6e5ecf3db8cf21b937e30983eb0463847096ec27fd7ceb0638e48f5d2bf7ca",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service | Turnitin AI Detector",
+    "description": "The terms for using Turnitin AI Detector: what the independent score means, acceptable use and academic integrity, paid plans, and our independence from Turnitin.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms of Service | Turnitin AI Detector",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/terms/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "5b95f64de40ce3b2c7c19d7627e41bf71ec13354d8617df3dff58970415ce6f6",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:ae29a070136ec23e77c10cb11a0075e9531553f94fb89dbaab6f7693a5abd35b",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy | Turnitin AI Detector",
+    "description": "Turnitin AI Detector uses only essential cookies for sign-in, security, and plan status. Read what we set, what we never track, and how to manage cookies.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy | Turnitin AI Detector",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/cookies/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "029aa075e29472a1b6f9dacbe6f72c3ace227fdb14815f4b034ecc79b4495a26",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:2316ab8fd9cb03f3ca7c18c1a7d1894ef32eae6133ee5340ef5630104b0201b9",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund & Cancellation Policy | Turnitin AI Detector",
+    "description": "How to cancel a Turnitin AI Detector subscription, what happens to the first-month offer on renewal, when we issue refunds, and how to request one.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund & Cancellation Policy | Turnitin AI Detector",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/refund/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "8bf1436d38e6e0a4e9ee332e4f2aed0c0f705037d78164c6d98697807dcb6830",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:15543a0ec4686c11b90658212ca28db9b36db7bc17edd9f27e98e4283093d83a",
+    "verdict": "not_applicable",
+    "publicExposure": true,
+    "lastModified": "2026-12-12"
+  }
+],
+  "nav": [
+  {
+    "label": "AI Detector",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#eaf3f1",
+  "surface": "#ffffff",
+  "text": "#14363b",
+  "accent": "#0b5d62",
+  "font": "system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "",
+  "iconLanguage": "",
+  "sectionSequence": [],
+  "density": "comfortable",
+  "motion": "responsive",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.32,
+  "headingWeight": 650,
+  "headingCase": "none",
+  "contentMeasure": 76,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#eaf3f1",
+    "surface": "#ffffff",
+    "text": "#14363b",
+    "accent": "#0b5d62",
+    "secondary": "#f4c95d",
+    "gradient": {
+      "angle": 165,
+      "from": "#cfe1e0",
+      "to": "#a7c6c6"
+    },
+    "font": "'Atkinson Hyperlegible', Arial, sans-serif",
+    "headingFont": "'Literata', Georgia, serif"
+  },
+  "variantDefaults": {
+    "hero": "",
+    "tool": "",
+    "cards": "",
+    "faq": ""
+  },
+  "aestheticDirection": "",
+  "customDialect": {
+    "space": {
+      "related": 0.9,
+      "group": 1.05,
+      "section": 1.1
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.8,
+      "distance": 0.7,
+      "ease": "cubic-bezier(0.2,0.7,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your argument, in your own rhythm.",
+    "lede": "See which sentences sound formulaic, understand why, and revise privately before you submit."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "冷白审稿工作表面，左侧大文本域与唯一主动作，右侧在成功后显示分数和带荧光标记的句子理由",
+        "capability": "local-draft-precheck",
+        "motion": "分析阶段原位推进，结果短促淡入；减少动态时直接出现"
+      },
+      {
+        "type": "prose",
+        "variant": "工具下方的短答与独立性说明",
+        "emphasis": "lead"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "steps",
+            "variant": "按真实修改顺序排列的三步，无装饰编号",
+            "source": "how-it-works",
+            "span": 8
+          },
+          {
+            "type": "media",
+            "variant": "无文字稿纸与句长标记的原创编辑插画",
+            "source": "how-it-works",
+            "span": 4
+          }
+        ]
+      },
+      {
+        "type": "prose",
+        "source": "limitations-and-privacy",
+        "emphasis": "normal"
+      },
+      {
+        "type": "faq",
+        "variant": "单栏折叠问答，答案保持舒适行长"
+      },
+      {
+        "type": "actions",
+        "variant": "只用一个“Analyze your draft”回到本页工具",
+        "source": "run-free-check"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "Free、Pro、Studio 购买卡，Pro 以青绿边带和唯一实心购买按钮突出，账期切换紧邻标题",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "规格按任务分组，Pro 列使用淡青底色",
+          "source": "comparison",
+          "mobilePresentation": "cards"
+        },
+        {
+          "type": "faq",
+          "variant": "折叠式账单、取消与退款问答",
+          "source": "faq"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "actions",
+          "variant": "可实际提交的消息表单，字段与状态行同属一个工作表面，使用 data-shipsite-contact"
+        },
+        {
+          "type": "cards",
+          "variant": "按问题类型排列的简洁文字条目",
+          "source": "what-to-write-about"
+        },
+        {
+          "type": "prose",
+          "source": "what-to-include"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-cannot-help-with"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/privacy/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "free-browser-check"
+        },
+        {
+          "type": "prose",
+          "source": "paid-accounts-and-files"
+        },
+        {
+          "type": "prose",
+          "source": "cookies-and-sharing"
+        },
+        {
+          "type": "prose",
+          "source": "your-choices"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/terms/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "the-service"
+        },
+        {
+          "type": "prose",
+          "source": "score-limits"
+        },
+        {
+          "type": "prose",
+          "source": "acceptable-use"
+        },
+        {
+          "type": "prose",
+          "source": "independence"
+        },
+        {
+          "type": "prose",
+          "source": "billing-and-changes"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/cookies/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "essential-cookies"
+        },
+        {
+          "type": "prose",
+          "source": "what-we-do-not-use"
+        },
+        {
+          "type": "prose",
+          "source": "managing-cookies"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/refund/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "prose",
+          "source": "cancelling"
+        },
+        {
+          "type": "prose",
+          "source": "renewals-and-intro-offer"
+        },
+        {
+          "type": "prose",
+          "source": "when-we-refund"
+        },
+        {
+          "type": "prose",
+          "source": "how-to-request"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "variant": "冷白审稿工作表面，左侧大文本域与唯一主动作，右侧在成功后显示分数和带荧光标记的句子理由",
+          "capability": "local-draft-precheck",
+          "motion": "分析阶段原位推进，结果短促淡入；减少动态时直接出现"
+        },
+        {
+          "type": "prose",
+          "variant": "工具下方的短答与独立性说明",
+          "emphasis": "lead"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "steps",
+              "variant": "按真实修改顺序排列的三步，无装饰编号",
+              "source": "how-it-works",
+              "span": 8
+            },
+            {
+              "type": "media",
+              "variant": "无文字稿纸与句长标记的原创编辑插画",
+              "source": "how-it-works",
+              "span": 4
+            }
+          ]
+        },
+        {
+          "type": "prose",
+          "source": "limitations-and-privacy",
+          "emphasis": "normal"
+        },
+        {
+          "type": "faq",
+          "variant": "单栏折叠问答，答案保持舒适行长"
+        },
+        {
+          "type": "actions",
+          "variant": "只用一个“Analyze your draft”回到本页工具",
+          "source": "run-free-check"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "local-draft-precheck",
+    "title": "Local draft pre-check",
+    "jtbd": "Analyze a pasted or sample English draft entirely in the visitor's browser and return a 0-100 independent AI-writing likelihood score with sentence-level highlights and plain-language stylistic reasons.",
+    "inputs": [
+      {
+        "id": "draft",
+        "kind": "text",
+        "label": "English draft",
+        "placeholder": "Paste the essay, report, or statement you want to check.",
+        "required": true,
+        "multiline": true
+      }
+    ],
+    "output": {
+      "label": "Independent AI-writing likelihood",
+      "description": "A visible 0–100 score, an uncertainty-aware summary, sentence-level highlights, and plain-language reasons covering sentence-length variation, lexical predictability approximation, and formulaic trans"
+    },
+    "acceptance": [
+      {
+        "id": "formulaic-academic-draft",
+        "given": {
+          "draft": "Furthermore, technology plays a significant role in modern society. Moreover, it is important to note that education benefits from innovation. In addition, students can access numerous resources online. In conclusion, technology has transformed the way individuals learn and communicate."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "AI-writing likelihood"
+          },
+          {
+            "kind": "contains",
+            "value": "Formulaic transitions"
+          },
+          {
+            "kind": "contains",
+            "value": "In conclusion"
+          },
+          {
+            "kind": "contains",
+            "value": "Reasons you can revise"
+          }
+        ]
+      },
+      {
+        "id": "varied-personal-reasoning",
+        "given": {
+          "draft": "When our library closed for repairs, I moved my study group into a noisy cafeteria. The first meeting was chaotic: two people forgot the reading, and nobody could hear Maya's question about Rousseau. By the third week, however, we had learned to bring printed notes and sit beside the quieter window. That small adjustment taught me more about planning than any productivity app has."
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "AI-writing likelihood"
+          },
+          {
+            "kind": "contains",
+            "value": "Sentence highlights"
+          },
+          {
+            "kind": "contains",
+            "value": "Reasons you can revise"
+          },
+          {
+            "kind": "contains",
+            "value": "sentence length"
+          }
+        ]
+      },
+      {
+        "id": "empty-draft",
+        "given": {
+          "draft": ""
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Paste an English draft before running the check."
+          }
+        ],
+        "expectedState": "error"
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "The draft is processed with deterministic stylistic measurements in the current browser tab. No draft text is uploaded, stored on a server, or sent to a model provider. Loading the sample inserts text"
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Analyze a pasted or sample English draft entirely in the visitor's browser and return a 0-100 independent AI-writing likelihood score with sentence-level highlights and plain-language stylistic reasons."],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in","payment_platform"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "9d283476f37ebc011d2475ff641cc41d46920ef5310c85bf8b97417d0a7ecaaf",
+  "assetPlan": [
+  {
+    "path": "/images/entities/plan-checks-per-month.svg",
+    "subject": "Draft checks per month",
+    "purpose": "",
+    "alt": "Draft checks per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-checks-per-month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-max-words-per-check.svg",
+    "subject": "Maximum words per check",
+    "purpose": "",
+    "alt": "Maximum words per check",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-max-words-per-check",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-file-uploads-per-month.svg",
+    "subject": "PDF and Word file uploads per month",
+    "purpose": "",
+    "alt": "PDF and Word file uploads per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-file-uploads-per-month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-pdf-reports-per-month.svg",
+    "subject": "Downloadable PDF reports per month",
+    "purpose": "",
+    "alt": "Downloadable PDF reports per month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-pdf-reports-per-month",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-max-batch-files.svg",
+    "subject": "Maximum files per batch",
+    "purpose": "",
+    "alt": "Maximum files per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-max-batch-files",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-saved-history-items.svg",
+    "subject": "Saved result summaries",
+    "purpose": "",
+    "alt": "Saved result summaries",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-saved-history-items",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/plan-support.svg",
+    "subject": "Support",
+    "purpose": "",
+    "alt": "Support",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "plan-support",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{--background:#EAF3F1;--surface:#FFFFFF;--surface-alt:#DCEAE6;--text:#14363B;--accent:#0B5D62;--on-accent:#FFFFFF;--secondary:#F4C95D;--line:#587278;--radius:22px;--on-dark:#FFFFFF;--highlight-ink:#14363B}html{background:var(--background);color:var(--text);font-family:'Atkinson Hyperlegible',Arial,sans-serif}body{background:var(--background);color:var(--text);font-size:18px;line-height:1.65}h1,h2,h3,.price,.score{font-family:'Literata',Georgia,serif;font-weight:650;letter-spacing:-0.018em;text-wrap:balance}p,li{text-wrap:pretty}.ss-header,.ss-hero{background:var(--text);color:var(--on-dark)}.ss-header a,.ss-hero h1{color:var(--on-dark)}.ss-brand svg{color:var(--secondary)}.ss-tool{background:var(--surface);color:var(--text);border:2px solid var(--accent);border-radius:var(--radius)}textarea,input,select{font:inherit;color:var(--text);background:var(--surface);border:2px solid var(--line);border-radius:12px}textarea:hover,input:hover,select:hover{border-color:var(--accent)}.ss-primary{background:var(--accent);color:var(--on-accent);border:2px solid var(--accent);border-radius:12px;font-weight:700}.ss-primary:hover{background:#084B50;border-color:#084B50}.ss-primary:active{background:#063D41;border-color:#063D41;transform:translateY(2px)}.ss-primary[aria-disabled=true],.ss-primary:disabled{background:var(--accent);color:var(--on-accent);opacity:.56;cursor:not-allowed}.ss-secondary{color:var(--accent);text-decoration:underline;text-underline-offset:4px;background:transparent}.ss-secondary:hover{color:#063D41;text-decoration-thickness:2px}a:focus-visible,button:focus-visible,textarea:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--secondary);outline-offset:3px}mark,.sentence-highlight{background:var(--secondary);color:var(--highlight-ink);border-radius:3px;padding:.08em .16em}.result-reason{border-left:5px solid var(--accent);padding-left:1em}.ss-section:nth-of-type(even){background:var(--surface)}.plan-featured{border:3px solid var(--accent)}.faq summary{cursor:pointer;font-weight:700}.result-enter{animation:result-in 360ms cubic-bezier(.2,.7,.2,1) both}@keyframes result-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.result-enter{opacity:1;transform:none}}",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "local-draft-precheck"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Literata:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "AI Detector",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookies",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund & cancellation",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Independent pre-submission estimates, not official Turnitin reports. Not affiliated with, sponsored by, or endorsed by Turnitin."
+}
