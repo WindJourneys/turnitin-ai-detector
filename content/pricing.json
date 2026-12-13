@@ -6,40 +6,8 @@
   "ctas": [
     {
       "label": "Start free check",
-      "href": "/",
-      "primary": false
-    },
-    {
-      "label": "Get Pro",
-      "href": "/pricing/",
-      "primary": true,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-annual",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Get Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-annual",
-      "provider": "stripe"
+      "href": "/#tool",
+      "primary": true
     }
   ],
   "sections": [

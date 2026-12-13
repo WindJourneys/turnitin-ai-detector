@@ -1,54 +1,111 @@
-// The words the site's own code writes, in every language the site serves.
-//
-// Page copy lives in content/*.json. Everything else a visitor reads comes
-// from here: a tool's labels, buttons, placeholders, progress and result
-// states, error messages and their fixes, aria-labels, the header's and the
-// footer's own words. A component never writes a sentence inline.
-//
-// How a page uses it: the page (a server component) knows its language
-// (the resolved locale's code, or siteConfig.language) and passes
-// `uiStringsFor(language)` to its "use client" tool as a prop; the tool
-// renders `t.someKey`. This module imports nothing, so a client component
-// that does import it ships only these strings, never lib/site-config.json.
-// A new language is then a data change: add its entry below and its pages
-// under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
+import { TOOL_STRINGS } from "./tool-strings";
+const STRINGS = {
+  ...TOOL_STRINGS,
+  draftLabel: "Your draft",
+  draftPlaceholder: "Paste the essay, personal statement, or assignment you want to revise…",
+  clear: "Clear draft",
+  count: (words: number, characters: number) => `${words.toLocaleString("en-US")} words · ${characters.toLocaleString("en-US")} characters`,
+  ready: "Review my draft",
+  notReady: "Paste at least 20 words",
+  working: "Reviewing sentences…",
+  progress: "Reading sentence openings, cadence, and repeated transitions",
+  resultTitle: "Your revision map",
+  resultSummary: (score: number, band: string) => `${score}/100 pattern signals · ${band}`,
+  resultExplanation: "Start with the highlighted sentences. Each reason points to something you can make more specific in your own words.",
+  noFindings: "No repeated formulaic patterns stood out. Read the draft aloud and check that each claim is supported by your own evidence.",
+  download: "Download revision notes",
+  downloaded: "Revision notes downloaded",
+  copy: "Copy highlighted sentences",
+  copied: "Copied to clipboard",
+  copyError: "Select and copy the sentences manually",
+  checkAnother: "Check another draft",
+  tooLong: "This check accepts up to 2,500 words. Paste one section at a time.",
+  tooShort: "Add a little more of your draft so the checker has at least 20 words to compare.",
+  readError: "The draft could not be read. Your text is still here; try again.",
+  menu: "Open navigation",
+  skip: "Skip to the draft checker",
+  ariaScore: "Formulaic pattern score",
+  policyEffective: "Effective date:",
+  localFlowLabel: "Draft text stays in the browser, four checks run locally, and sentence-level notes return to the same page.",
+  localFlowDraft: "Your draft",
+  localFlowChecks: "Four local checks",
+  localFlowResult: "Revision notes",
+  privacyClosingTitle: "Read your draft, not a verdict",
+  privacyClosingLine: "Run the free local check and decide which sentences need your own evidence and phrasing.",
+  termsClosingTitle: "Put the terms into practice",
+  termsClosingLine: "Use the result as a revision prompt and follow your institution’s own rules.",
+  scoreFew: "Fewer repeated patterns",
+  scoreSeveral: "Several patterns to review",
+  scoreMany: "Many patterns to review",
+  cookieName: "Storage",
+  cookiePurpose: "What it does",
+  cookieDuration: "How long it stays",
+  cookieSession: "Keeps a signed-in session working if accounts are introduced.",
+  cookieSessionDuration: "Until the browser closes",
+  cookieConsent: "Remembers a privacy preference when a consent control is shown.",
+  cookieConsentDuration: "Up to 12 months",
+  cookieBilling: "Remembers a billing period on the pricing page; it is not an advertising cookie.",
+  cookieBillingDuration: "Up to 30 days",
+  cookieContactTitle: "Ask about a storage choice",
+  cookieContactBody: "If you have a question about browser storage, [contact the support team](/contact/) and include the browser you used.",
+  cookiesClosingTitle: "Check without creating a draft history",
+  cookiesClosingLine: "The free checker reads your pasted text in this tab and does not save a copy of the draft.",
+  refundStatusTitle: "No paid subscriptions are on sale today",
+  refundStatusBody: "The free browser check needs no account or payment. The terms below explain how cancellations and refunds will work if paid plans become available.",
+  renewalExampleLabel: "Planned Pro introduction",
+  renewalExampleTerms: "First month, then the regular monthly price",
+  refundStepOneTitle: "Write to support",
+  refundStepOneBody: "Send the purchase email, plan, purchase date, and a short explanation through the contact form.",
+  refundStepTwoTitle: "Include the charge details",
+  refundStepTwoBody: "Add the receipt or charge date so the team can identify the right payment without asking for a full card number.",
+  refundStepThreeTitle: "Keep your confirmation",
+  refundStepThreeBody: "Support will confirm whether a refund was approved and when the provider returns it to the original payment method.",
+  refundClosingTitle: "Need a person to look at your request?",
+  refundClosingLine: "Send the relevant order details through the contact form. Never include a full card number or password.",
+  contactEmailLabel: "Email for a reply",
+  contactEmailPlaceholder: "you@example.com",
+  contactMessageLabel: "Message",
+  contactMessagePlaceholder: "Tell us what you were checking, what you expected, and what happened instead.",
+  contactSending: "Sending your message…",
+  contactSuccess: "Message stored. The support team can reply to the email you provided.",
+  contactError: "The message was not stored. Check your connection and try again, or email the address beside the form.",
+  contactSubmit: "Send message",
+  contactSendAnother: "Send another message",
+  contactFormTitle: "Send a support message",
+  contactFormIntro: "Your message is stored securely for support. Include a reply email and enough detail to investigate.",
+  contactEmailEyebrow: "Prefer email?",
+  contactChecklistLink: "See what to include",
+  contactPrivacyTitle: "Keep your draft out of the message",
+  contactPrivacyBody: "Support needs the steps and the unexpected result, not a copy of your assignment. Do not send passwords, payment card numbers, or sensitive personal records.",
+  contactPrivacyPoint: "For a tool problem, include the browser, approximate word count, and the message shown beside the checker.",
+  contactClosingTitle: "Ready to try another revision?",
+  contactClosingLine: "Return to the free checker and review your own sentences in the browser.",
+  pricingComingSoonNote: "Free is available now. Pro and Studio are planned and are not taking payments today.",
+  billingMonthly: "Monthly",
+  billingAnnual: "Yearly",
+  perMonth: "/ month",
+  perMonthAnnual: "/ month, billed yearly",
+  freePlanTerms: "Available now · no account or card",
+  paidPlanTerms: "Planned monthly subscription · not on sale today",
+  proAnnualTerms: "Planned at $72 billed yearly · $120 at monthly rates",
+  studioAnnualTerms: "Planned at $276 billed yearly · $468 at monthly rates",
+  comingSoon: "Coming soon",
+  startFreeCheck: "Start a free check",
+  pricingIntegrityTitle: "No detector can certify authorship",
+  pricingIntegrityBody: "Every score is a set of writing-pattern signals, not proof of misconduct. Use the highlighted sentences to revise, and read the [refund and cancellation policy](/refund/) for the terms planned for future subscriptions.",
+  pricingClosingTitle: "Start with the working free checker",
+  pricingClosingLine: "Paste a draft, review the sentence reasons, and download plain-text revision notes without creating an account.",
+  freeFeatureChecks: "5 local checks per day",
+  freeFeatureWords: "Drafts up to 2,500 words",
+  freeFeatureReport: "Sentence reasons and TXT report",
+  proFeatureScans: "60 scans per month",
+  proFeatureWords: "100,000 words per month",
+  proFeatureReports: "Full history and PDF reports",
+  studioFeatureScans: "300 scans per month",
+  studioFeatureWords: "300,000 words per month",
 
-/** Every string the site's code uses, in the primary language. */
-const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
-} satisfies Record<string, string>;
-
-export type UiStringKey = keyof typeof primary;
-export type UiStrings = Record<UiStringKey, string>;
-
-/** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
-const translations: Record<string, Partial<UiStrings>> = {
-};
-
-/** The strings of one language, the primary text filling any key it lacks. */
-export function uiStringsFor(language: string): UiStrings {
-  const code = (language || "").trim().toLowerCase();
-  const own = translations[code] ?? translations[code.split("-")[0]] ?? {};
-  return { ...primary, ...own } as UiStrings;
-}
-
-/** Fill "{name}" slots: formatMessage(t.toolErrorTooLarge, { limit: "50 MB" }). */
-export function formatMessage(template: string, values: Record<string, string | number>): string {
-  return template.replace(/\{(\w+)\}/g, (slot, name: string) => (name in values ? String(values[name]) : slot));
-}
-
-/** A number as this language writes it (1,234.5 or 1.234,5). */
-export function formatNumber(value: number, language: string, options?: Intl.NumberFormatOptions): string {
-  return new Intl.NumberFormat(language || "en", options).format(value);
-}
-
-/** A price in its own currency, as this language writes it (R$ 29,90, 9,99 €). */
-export function formatPrice(amount: number, currency: string, language: string): string {
-  return new Intl.NumberFormat(language || "en", { style: "currency", currency }).format(amount);
+} as const satisfies Record<string, string | ((...args: never[]) => string)>;
+export type UiLanguage = "en";
+export function uiStringsFor(_language?: string) {
+  return STRINGS;
 }

@@ -2,15 +2,15 @@
   "title": "Turnitin AI Detector: Free Pre-Submission Check",
   "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
   "h1": "Turnitin AI Detector: Free Check",
-  "heroText": "Turnitin AI Detector checks your English draft in your browser before you submit it, returning a 0–100 independent AI-writing likelihood score, sentence-level highlights and plain reasons you can act on. Your first scan needs no account, and pasted text stays on your device. Free checks cover up to 2,500 words, 5 times a month. This is an independent estimate, not an official Turnitin score.",
+  "heroText": "Paste an English draft of 20–5,000 words for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
   "ctas": [
     {
       "label": "Check my draft",
-      "href": "/",
+      "href": "/#tool",
       "primary": true
     },
     {
-      "label": "See Pro plans",
+      "label": "See pricing",
       "href": "/pricing/",
       "primary": false
     }

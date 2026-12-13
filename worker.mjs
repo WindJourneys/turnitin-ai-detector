@@ -1,3 +1,4 @@
+import { handleApi } from "./backend/routes.mjs";
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
@@ -160,7 +161,23 @@ export default {
   async fetch(request, env) {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
-    const response = await env.ASSETS.fetch(request);
+    const requestUrl = new URL(request.url);
+    const configuredSiteUrl = typeof env.NEXT_PUBLIC_SITE_URL === "string" && /^https?:\/\//i.test(env.NEXT_PUBLIC_SITE_URL)
+      ? new URL(env.NEXT_PUBLIC_SITE_URL)
+      : null;
+    const publicUrl = configuredSiteUrl ?? requestUrl;
+    if (env.SHIPSITE_ENVIRONMENT === "production" && configuredSiteUrl && requestUrl.hostname.endsWith("workers.dev") && requestUrl.host !== configuredSiteUrl.host) {
+      return new Response(null, { status: 301, headers: { Location: `${configuredSiteUrl.origin}${requestUrl.pathname}${requestUrl.search}` } });
+    }
+    const apiResponse = requestUrl.pathname.startsWith("/api/")
+      ? await handleApi(request, env)
+      : null;
+    const response = apiResponse ?? (requestUrl.pathname.startsWith("/api/")
+      ? new Response(JSON.stringify({ error: "not_found" }), {
+          status: 404,
+          headers: { "Content-Type": "application/json; charset=UTF-8" },
+        })
+      : await env.ASSETS.fetch(request));
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);
     if (cacheControl) headers.set("Cache-Control", cacheControl);

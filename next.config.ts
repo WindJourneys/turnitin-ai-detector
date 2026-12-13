@@ -8,6 +8,10 @@ const nextConfig: NextConfig = {
   trailingSlash: true,
   turbopack: {
     root: process.cwd(),
+    resolveAlias: {
+      "../lib/shipsite-funnel": "./lib/site-funnel.ts",
+      "./shipsite-funnel": "./lib/site-funnel.ts",
+    },
   },
   experimental: {
     cpus: 2,
