@@ -1,0 +1,196 @@
+{
+  "title": "Turnitin AI Detector: Free Pre-Submission Check",
+  "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
+  "h1": "Turnitin AI Detector: Free Check",
+  "heroText": "Paste an English draft of 20–5,000 words for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
+  "ctas": [
+    {
+      "label": "Check my draft",
+      "href": "/#tool",
+      "primary": true
+    },
+    {
+      "label": "See pricing",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How the local check works",
+      "body": "This browser-based analysis reads writing style rather than matching phrases against a database. Like other detectors, it estimates word predictability (perplexity) and variation in sentence length and rhythm (burstiness), as explained in [Scribbr's guide to AI detection](https://www.scribbr.com/ai-tools/how-do-ai-detectors-work/).",
+      "steps": [
+        {
+          "title": "Paste a draft or load the sample",
+          "body": "Drop in an English essay, paragraph or application draft up to 2,500 words. Nothing is sent to a server for the free scan, so your unpublished work stays on your own device."
+        },
+        {
+          "title": "Read the score and sentence highlights",
+          "body": "You get an overall 0–100 likelihood score alongside highlights on the specific sentences that read as formulaic, overly uniform or heavily templated."
+        },
+        {
+          "title": "Revise with the reason in view",
+          "body": "Each highlight names the stylistic habit behind it and suggests one concrete edit, such as adding a specific example from your argument or varying a string of short, identical sentences."
+        },
+        {
+          "title": "Recheck before you submit",
+          "body": "Edit and run the draft again to see whether the flagged passages changed. Longer chapters, Word or PDF uploads and downloadable reports are covered by [Pro and Studio plans](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "limitations-and-privacy",
+      "title": "Limits, false positives and privacy",
+      "body": "No detector can prove who wrote a paragraph, and this pre-check is no exception. Treat a high score as a prompt to review your phrasing, never as a verdict on your work.",
+      "items": [
+        {
+          "title": "False positives are possible",
+          "body": "A false positive flags human writing as AI. As [Turnitin's own guidance](https://www.turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities) states, an AI score alone does not prove misconduct."
+        },
+        {
+          "title": "Different from school reports",
+          "body": "An AI check is separate from a plagiarism or similarity report. Formal and non-native English can trigger false positives, a bias documented in [AI detection research](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection)."
+        },
+        {
+          "title": "Independent and private",
+          "body": "Run independently by its owner, with no affiliation to or endorsement by Turnitin, LLC. Free drafts stay in your browser; see our [Privacy Policy](/privacy/) for account data, or [contact us](/contact/) about a wrong highlight."
+        }
+      ]
+    },
+    {
+      "id": "run-free-check",
+      "title": "Check your draft before you submit",
+      "body": "Paste your English draft into the checker above and review the flagged sentences while you still have time to edit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can students check a draft in Turnitin before submitting it?",
+      "answer": "Usually not on demand. Turnitin builds its AI writing detection into the educator workflow and learning management systems, as described on [Turnitin's AI writing page](https://www.turnitin.com/solutions/ai-writing), so access and score visibility depend on your instructor and institution. An independent browser pre-check lets you review your own draft before you hand it in."
+    },
+    {
+      "question": "Does a low score guarantee my essay will pass Turnitin?",
+      "answer": "No. This tool gives an independent stylistic estimate, not an official Turnitin result, and no detector can guarantee what another system will flag. It also does not check plagiarism against published sources or rewrite text to evade detection. Your school's own settings and instructor judgment decide the official outcome."
+    },
+    {
+      "question": "Do I need an account to use the free check?",
+      "answer": "Your first scan runs anonymously with no sign-up. To keep the free allowance fair, the tool prompts a quick Google sign-in by the third check or when you export. Free results always include the full score, sentence highlights and revision reasons; payment is only asked for longer drafts, file uploads or PDF reports."
+    },
+    {
+      "question": "What should I edit in a highlighted sentence?",
+      "answer": "Start with the reason shown beside the highlight. If several sentences share the same length, combine or split a few to change the rhythm. Replace generic transitions with the actual logical link in your argument, and add a concrete detail, citation or example from your own reading. Keep your meaning intact rather than swapping synonyms mechanically."
+    },
+    {
+      "question": "Is this the same as Turnitin Feedback Studio?",
+      "answer": "No. Turnitin Feedback Studio is the institutional platform instructors use to review similarity reports, comments and grades, with AI writing detection added to that educator workflow. This site is a standalone pre-submission checker for individual writers. It cannot access your school's account, and its score does not appear in any instructor's gradebook."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "@id": "https://site.example/#organization",
+        "name": "Turnitin AI Detector",
+        "url": "https://site.example/"
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://site.example/#website",
+        "url": "https://site.example/",
+        "name": "Turnitin AI Detector",
+        "publisher": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "WebPage",
+        "@id": "https://site.example/#webpage",
+        "url": "https://site.example/",
+        "name": "Turnitin AI Detector: Free Pre-Submission Check",
+        "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
+        "isPartOf": {
+          "@id": "https://site.example/#website"
+        },
+        "mainEntity": {
+          "@id": "https://site.example/#software"
+        }
+      },
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://site.example/#software",
+        "name": "Turnitin AI Detector",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web browser",
+        "url": "https://site.example/",
+        "description": "Free in-browser pre-submission AI-writing likelihood check for English drafts, with sentence-level highlights and plain-language revision reasons.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "provider": {
+          "@id": "https://site.example/#organization"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://site.example/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Can students check a draft in Turnitin before submitting it?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Usually not on demand. Turnitin builds its AI writing detection into the educator workflow and learning management systems, so access and score visibility depend on your instructor and institution. An independent browser pre-check lets you review your own draft before you hand it in."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does a low score guarantee my essay will pass Turnitin?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. This tool gives an independent stylistic estimate, not an official Turnitin result, and no detector can guarantee what another system will flag. It also does not check plagiarism against published sources or rewrite text to evade detection. Your school's own settings and instructor judgment decide the official outcome."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do I need an account to use the free check?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Your first scan runs anonymously with no sign-up. To keep the free allowance fair, the tool prompts a quick Google sign-in by the third check or when you export. Free results always include the full score, sentence highlights and revision reasons; payment is only asked for longer drafts, file uploads or PDF reports."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What should I edit in a highlighted sentence?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Start with the reason shown beside the highlight. If several sentences share the same length, combine or split a few to change the rhythm. Replace generic transitions with the actual logical link in your argument, and add a concrete detail, citation or example from your own reading. Keep your meaning intact rather than swapping synonyms mechanically."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is this the same as Turnitin Feedback Studio?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Turnitin Feedback Studio is the institutional platform instructors use to review similarity reports, comments and grades, with AI writing detection added to that educator workflow. This site is a standalone pre-submission checker for individual writers. It cannot access your school's account, and its score does not appear in any instructor's gradebook."
+            }
+          }
+        ]
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "AI Detector",
+            "item": "https://site.example/"
+          }
+        ]
+      }
+    ]
+  }
+}

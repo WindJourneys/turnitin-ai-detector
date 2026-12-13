@@ -1,0 +1,78 @@
+name = "turnitin-ai-detector"
+main = "worker.mjs"
+compatibility_date = "2026-07-01"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+
+[assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+# An address the site does not have gets the built 404.html with status 404,
+# not an empty body (Mashup Maker's blank 404, 2026-11-24).
+not_found_handling = "404-page"
+
+[observability]
+enabled = true
+
+[version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-65cfe5fc-ba4-turnitin-ai-det.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_65cfe5fc-ba4"
+
+[env.preview]
+name = "turnitin-ai-detector-preview"
+workers_dev = true
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "turnitin-ai-detector-preview"
+database_id = "9cf2e01a-d787-41ed-ab36-bb6aaa408df2"
+migrations_dir = "migrations"
+
+[env.preview.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.preview.observability]
+enabled = true
+
+[env.preview.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.preview.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-65cfe5fc-ba4-turnitin-ai-det.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_65cfe5fc-ba4"
+
+[env.production]
+name = "turnitin-ai-detector"
+workers_dev = true
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "turnitin-ai-detector-production"
+database_id = "0cca83d6-5de1-43e8-a6e9-7779541de929"
+migrations_dir = "migrations"
+
+[env.production.assets]
+directory = "dist"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
+
+[env.production.observability]
+enabled = true
+
+[env.production.version_metadata]
+binding = "CF_VERSION_METADATA"
+
+[env.production.vars]
+NEXT_PUBLIC_SITE_URL = "https://prj-65cfe5fc-ba4-turnitin-ai-det.shipsite-preview.dev"
+SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_65cfe5fc-ba4"

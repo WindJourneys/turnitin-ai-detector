@@ -1,0 +1,99 @@
+{
+  "title": "Refund & Cancellation Policy | Turnitin AI Detector",
+  "description": "How to cancel a Turnitin AI Detector subscription, what happens to the first-month offer on renewal, when we issue refunds, and how to request one.",
+  "h1": "Refund & Cancellation Policy",
+  "heroText": "You can cancel any Turnitin AI Detector paid plan at any time. This page explains how renewals stop, which charges we refund, and what to send when you ask for one.",
+  "ctas": [
+    {
+      "label": "Contact us about a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "cancelling",
+      "title": "Cancelling a subscription",
+      "body": "Monthly and yearly plans renew automatically until you cancel. Cancelling stops all future charges on the subscription.",
+      "items": [
+        {
+          "title": "Access until period end",
+          "body": "After you cancel, your paid features and remaining monthly allowance stay available until the end of the billing period you already paid for."
+        },
+        {
+          "title": "No partial-month proration",
+          "body": "We do not refund unused days in an active billing period once the period's paid features have been made available, except as described below or required by law."
+        }
+      ]
+    },
+    {
+      "id": "renewals-and-intro-offer",
+      "title": "First-month offer and renewals",
+      "body": "Plan prices and billing periods are shown on the [pricing page](/pricing/). A first-period discount changes what you pay once, not your right to cancel.",
+      "items": [
+        {
+          "title": "Introductory first month",
+          "body": "If you are a new customer who starts Pro with a first-month introductory price, the subscription renews at the regular monthly rate unless you cancel before the renewal date."
+        },
+        {
+          "title": "Yearly renewals",
+          "body": "A yearly plan renews once a year at the yearly rate. Cancelling before the renewal date keeps your access for the rest of the year without another charge."
+        }
+      ]
+    },
+    {
+      "id": "when-we-refund",
+      "title": "When we issue a refund",
+      "body": "We review refund requests against your account's billing and usage records rather than applying an automatic no-questions window.",
+      "items": [
+        {
+          "title": "Billing errors and duplicates",
+          "body": "We refund duplicate charges, incorrect amounts, and any renewal charge taken after your cancellation was confirmed."
+        },
+        {
+          "title": "Undelivered paid service",
+          "body": "If you paid for a plan whose promised features were not delivered and we cannot fix the problem, we refund the affected charge."
+        },
+        {
+          "title": "Statutory rights",
+          "body": "Nothing in this policy limits any mandatory consumer refund rights you have under the laws of your country or region."
+        }
+      ]
+    },
+    {
+      "id": "how-to-request",
+      "title": "How to request a refund",
+      "body": "Send your request through the message form on our contact page so we can match it to your account and payment record.",
+      "items": [
+        {
+          "title": "What to send",
+          "body": "Include your account email, plan name, the charge date and amount, and a short explanation of why you are asking for a refund."
+        },
+        {
+          "title": "How refunds are paid",
+          "body": "Approved refunds go back to the original payment method. Your bank or card issuer sets how long the credit takes to appear on your statement."
+        },
+        {
+          "title": "Account and policy questions",
+          "body": "We verify account ownership as described in our [privacy policy](/privacy/), and our [terms of service](/terms/) cover renewals and acceptable use."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Refund & Cancellation Policy",
+    "description": "How to cancel a Turnitin AI Detector subscription, what happens to the first-month offer on renewal, when we issue refunds, and how to request one.",
+    "url": "https://site.example/refund/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

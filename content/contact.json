@@ -1,0 +1,96 @@
+{
+  "title": "Contact Turnitin AI Detector | Support & Feedback",
+  "description": "Questions about a score, a paid plan, billing, or your data? Send a message to Turnitin AI Detector and see what to include so we can help.",
+  "h1": "Contact Turnitin AI Detector",
+  "heroText": "Use the message form on this page to reach the owner of Turnitin AI Detector. You can ask about an unexpected score, suggest a feature, or get help with billing, cancellations, and data requests.",
+  "ctas": [
+    {
+      "label": "Back to the free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "what-to-write-about",
+      "title": "What you can write about",
+      "body": "Pick the topic closest to your question and use the form below. Each kind of message goes to the site owner.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Tell us about a score or sentence highlight that surprised you, whether you were checking a class paper or doing a draft revision before submission."
+        },
+        {
+          "title": "Feature requests",
+          "body": "Describe the task you were trying to finish, what got in the way, and what a useful result would look like for your workflow."
+        },
+        {
+          "title": "Plans and billing",
+          "body": "Ask about charges, receipts, upgrades, or cancelling. You can check current plan prices and allowances on the [pricing page](/pricing/) first."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Request access to, correction of, or deletion of your account data. Our [privacy policy](/privacy/) explains what is stored for paid accounts."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include",
+      "body": "A few concrete details let us check your case without a long back-and-forth. Only share the draft text you want us to look at.",
+      "items": [
+        {
+          "title": "For a score question",
+          "body": "Paste the input text or the sample you used, the score and highlights you received, the result you expected, and your browser and device."
+        },
+        {
+          "title": "For a billing question",
+          "body": "Include the email on your account, your plan name, the charge date and amount, and any receipt or invoice number you have."
+        },
+        {
+          "title": "For a privacy request",
+          "body": "Send the account email and tell us whether you want a copy of your data, a correction, or account deletion."
+        }
+      ]
+    },
+    {
+      "id": "what-we-cannot-help-with",
+      "title": "What we cannot help with",
+      "body": "Turnitin AI Detector is a standalone pre-submission tool, so some requests belong with your school or another provider.",
+      "items": [
+        {
+          "title": "Turnitin accounts and official reports",
+          "body": "We cannot restore Turnitin passwords, open institutional assignments, or provide an official Turnitin similarity or AI report from your school."
+        },
+        {
+          "title": "Academic disputes",
+          "body": "We cannot overturn a grade, represent you in a misconduct hearing, or certify that a piece of writing was human-written."
+        },
+        {
+          "title": "Disguising AI authorship",
+          "body": "We do not rewrite text to evade detection tools or help anyone break their institution's rules on AI assistance."
+        },
+        {
+          "title": "Subscription cancellations",
+          "body": "You can cancel a paid plan at any time. See the [refund and cancellation policy](/refund/) for what happens to your access and charges."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact Turnitin AI Detector",
+    "description": "Questions about a score, a paid plan, billing, or your data? Send a message to Turnitin AI Detector and see what to include so we can help.",
+    "url": "https://site.example/contact/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

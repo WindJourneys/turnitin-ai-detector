@@ -1,0 +1,219 @@
+/* Inner pages share the home's ink, mint and highlighter system. */
+.page-intro {
+  padding: 64px 0 48px;
+  background: var(--surface);
+}
+.page-intro-inner { max-width: 940px; }
+.page-intro h1 {
+  max-width: 22ch;
+  margin-bottom: 20px;
+  font-size: clamp(38px, 4.2vw, 60px);
+  line-height: 1.06;
+}
+.page-lede {
+  max-width: 68ch;
+  margin-bottom: 24px;
+  color: var(--muted);
+  font-size: 20px;
+  line-height: 1.55;
+}
+.page-intro-action { display: flex; flex-wrap: wrap; gap: 12px; }
+.page-intro .ss-primary,
+.ss-closing .ss-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 12px 22px;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--ink-deep);
+  font-weight: 750;
+  text-decoration: none;
+}
+.page-intro .ss-primary:hover,
+.ss-closing .ss-primary:hover { background: var(--accent-pressed); }
+
+.policy-date {
+  padding-block: 18px;
+  color: var(--muted);
+  font-size: 15px;
+}
+.policy-section .ss-container,
+.refund-section .ss-container,
+.files-policy .ss-container,
+.terms-section .ss-container { align-items: start; }
+.policy-section p,
+.refund-section p,
+.files-policy p,
+.terms-section p { max-width: 78ch; }
+.policy-section .ss-points,
+.refund-section .ss-points,
+.files-policy .ss-points,
+.terms-section .ss-points { max-width: 82ch; }
+.policy-section .ss-points li + li,
+.refund-section .ss-points li + li,
+.files-policy .ss-points li + li,
+.terms-section .ss-points li + li { margin-top: 14px; }
+.files-policy,
+.terms-acceptable-use,
+.refund-when-we-refund { background: #e8eee8; }
+.local-flow,
+.score-legend,
+.renewal-example {
+  display: grid;
+  gap: 14px;
+  align-content: start;
+  padding: 24px;
+  border-radius: var(--radius-m);
+  background: var(--ink);
+  color: #fff;
+}
+.local-flow span {
+  padding: 12px 14px;
+  border-radius: var(--radius-s);
+  background: #29494c;
+  color: #fff;
+  font-weight: 700;
+}
+.local-flow span:last-child { background: var(--accent); color: var(--ink-deep); }
+.score-legend { margin: 0; }
+.score-legend div { display: grid; grid-template-columns: 76px 1fr; gap: 12px; }
+.score-legend dt { color: var(--accent); font-family: var(--font-display); font-size: 26px; }
+.score-legend dd { margin: 0; color: #fff; }
+.renewal-example { background: var(--accent); color: var(--ink-deep); }
+.renewal-example span { font-weight: 700; }
+.renewal-example strong { font-family: var(--font-display); font-size: 30px; line-height: 1.2; }
+.renewal-example small { font-size: 15px; }
+.refund-status {
+  margin-block: 20px 0;
+  padding: 22px 24px;
+  border-radius: var(--radius-m);
+  background: var(--mint);
+  color: var(--ink);
+}
+.refund-status strong { display: block; margin-bottom: 8px; font-size: 21px; }
+.refund-status p { margin: 0; max-width: 80ch; }
+
+.cookie-section .ss-container { align-items: start; }
+.cookie-table { margin: 0; }
+.cookie-table table,
+.pricing-comparison table { min-width: 680px; border-collapse: collapse; background: var(--surface); }
+.cookie-table th,
+.cookie-table td,
+.pricing-comparison th,
+.pricing-comparison td { padding: 16px 18px; text-align: left; vertical-align: top; }
+.cookie-table thead,
+.pricing-comparison thead { background: var(--ink); color: #fff; }
+.cookie-table tbody tr:nth-child(even),
+.pricing-comparison tbody tr:nth-child(even) { background: #edf3ee; }
+.cookie-table code { overflow-wrap: anywhere; }
+.cookie-section ul { max-width: 72ch; }
+.cookie-section li + li { margin-top: 10px; }
+
+.ss-closing { background: transparent; color: #fff; }
+.ss-closing > .ss-container {
+  box-sizing: border-box;
+  padding: 32px;
+  border-radius: var(--radius-l);
+  background: var(--ink);
+}
+.ss-closing .ss-head h2 { color: #fff; }
+.ss-closing .ss-lead { color: #e3eeeb; }
+.ss-closing-action > .ss-primary { color: var(--ink-deep); }
+
+/* Contact is a correspondence desk: the message form leads, the direct address sits beside it. */
+.contact-intro { padding-bottom: 36px; }
+.contact-workspace { padding: 40px 0; background: #e8eee8; }
+.contact-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(260px, .6fr); gap: 32px; align-items: start; }
+.contact-form-wrap h2 { margin: 0 0 10px; color: var(--ink); font-size: 28px; }
+.contact-form-wrap > p { margin: 0 0 22px; color: var(--muted); }
+.contact-form { padding: 28px; border-radius: var(--radius-l); background: var(--surface); }
+.contact-field { display: grid; gap: 8px; margin-bottom: 20px; }
+.contact-field label { color: var(--ink); font-weight: 700; }
+.contact-field input,
+.contact-field textarea {
+  width: 100%;
+  min-height: 48px;
+  padding: 12px 14px;
+  border: 2px solid var(--line);
+  border-radius: var(--radius-s);
+  background: #fff;
+  color: var(--text);
+}
+.contact-field textarea { min-height: 190px; resize: vertical; }
+.contact-field input:hover,
+.contact-field textarea:hover,
+.contact-field input:focus,
+.contact-field textarea:focus { border-color: var(--ink); }
+.contact-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.contact-submit {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 20px;
+  border: 0;
+  border-radius: var(--radius-s);
+  background: var(--accent);
+  color: var(--ink-deep);
+  font-weight: 800;
+}
+.contact-submit:hover { background: var(--accent-pressed); }
+.contact-submit:active { background: #c89a29; transform: translateY(2px); }
+.contact-submit[aria-busy="true"] { cursor: wait; opacity: .72; }
+.contact-status { min-height: 28px; margin: 14px 0 0; color: var(--ink); }
+.contact-status[data-state="error"] { color: var(--danger); }
+.contact-direct { padding: 26px; border-radius: var(--radius-m); background: var(--ink); color: #fff; }
+.contact-direct > span { display: block; margin-bottom: 12px; color: #dce9e5; font-weight: 700; }
+.contact-direct > a:not(.quiet-link) { display: block; color: var(--accent); font-size: 19px; font-weight: 700; overflow-wrap: anywhere; }
+.contact-direct p { color: #dce9e5; }
+.contact-direct .quiet-link { display: inline-block; margin-top: 12px; color: #fff; }
+.contact-topics-section,
+.contact-limits-section { background: var(--surface); }
+.contact-privacy-note .ss-container { max-width: 900px; }
+
+/* Pricing is a conventional buyer's page, even while paid checkout is unavailable. */
+.pricing-intro { padding-bottom: 40px; }
+.sales-status { max-width: 72ch; padding: 14px 18px; border-radius: var(--radius-s); background: var(--mint); color: var(--ink); }
+.ss-plans { align-items: stretch; }
+.ss-plan { height: 100%; padding: 26px; border-radius: var(--radius-m); background: var(--surface); }
+.ss-plan[data-featured="true"] { background: var(--ink); color: #fff; }
+.ss-plan[data-featured="true"] h3,
+.ss-plan[data-featured="true"] .ss-plan-price { color: #fff; }
+.ss-plan[data-featured="true"] li,
+.ss-plan[data-featured="true"] .ss-plan-terms { color: #dbe9e5; }
+.ss-plan-price { color: var(--ink); font-family: var(--font-display); font-size: 48px; line-height: 1; }
+.ss-plan-period { color: var(--muted); }
+.ss-plan[data-featured="true"] .ss-plan-period { color: #dbe9e5; }
+.ss-plan-features { margin: 22px 0; padding: 0; list-style: none; }
+.ss-plan-features li { position: relative; padding-left: 20px; }
+.ss-plan-features li + li { margin-top: 10px; }
+.ss-plan-features li::before { content: ""; position: absolute; left: 0; top: .7em; width: 9px; height: 4px; background: var(--accent); }
+.ss-plan .ss-primary { display: flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 18px; border-radius: var(--radius-s); background: var(--accent); color: var(--ink-deep); font-weight: 800; text-decoration: none; }
+.plan-coming { display: flex; min-height: 48px; align-items: center; justify-content: center; padding: 12px 18px; border-radius: var(--radius-s); background: #e3e9e5; color: #4a615d; font-weight: 700; }
+.ss-plan[data-featured="true"] .plan-coming { background: #315158; color: #f3f7f5; }
+.ss-periods { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #dfe8e2; }
+.ss-periods label { min-height: 44px; padding: 9px 18px; border-radius: 8px; cursor: pointer; color: var(--ink); }
+.ss-periods input { accent-color: var(--ink); }
+.pricing-comparison { background: #e8eee8; }
+.pricing-faq .ss-faq { max-width: 900px; }
+.pricing-faq details { padding: 16px 0; }
+.pricing-faq summary { min-height: 44px; cursor: pointer; color: var(--ink); font-weight: 700; }
+.pricing-integrity p { max-width: 75ch; }
+
+@media (max-width: 800px) {
+  .page-intro { padding: 48px 0 36px; }
+  .page-intro h1 { font-size: 40px; }
+  .page-lede { font-size: 18px; }
+  .local-flow, .score-legend, .renewal-example { margin-top: 8px; }
+  .contact-grid { grid-template-columns: 1fr; }
+  .contact-direct { order: -1; }
+}
+@media (max-width: 480px) {
+  .page-intro { padding-top: 36px; }
+  .page-intro h1 { font-size: 35px; }
+  .page-intro .ss-primary { width: 100%; }
+  .contact-form, .contact-direct { padding: 20px; }
+  .contact-grid { gap: 20px; }
+  .ss-plan { padding: 22px; }
+  .ss-closing > .ss-container { padding: 24px 20px; }
+}

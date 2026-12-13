@@ -1,0 +1,12 @@
+{
+  "available": [
+    "/images/entities/plan-checks-per-month.svg",
+    "/images/entities/plan-max-words-per-check.svg",
+    "/images/entities/plan-file-uploads-per-month.svg",
+    "/images/entities/plan-pdf-reports-per-month.svg",
+    "/images/entities/plan-max-batch-files.svg",
+    "/images/entities/plan-saved-history-items.svg",
+    "/images/entities/plan-support.svg"
+  ],
+  "missing": []
+}
