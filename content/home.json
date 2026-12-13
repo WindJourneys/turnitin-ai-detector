@@ -2,7 +2,7 @@
   "title": "Turnitin AI Detector: Free Pre-Submission Check",
   "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
   "h1": "Turnitin AI Detector: Free Check",
-  "heroText": "Paste an English draft of 20–5,000 words for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
+  "heroText": "Paste an English draft of 20–2,500 words for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
   "ctas": [
     {
       "label": "Check my draft",
@@ -18,72 +18,60 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How the local check works",
-      "body": "This browser-based analysis reads writing style rather than matching phrases against a database. Like other detectors, it estimates word predictability (perplexity) and variation in sentence length and rhythm (burstiness), as explained in [Scribbr's guide to AI detection](https://www.scribbr.com/ai-tools/how-do-ai-detectors-work/).",
+      "title": "What the local pre-check actually measures",
+      "body": "The textarea opens with a public-domain sample so the main action can be tried immediately; replace it with your own English draft or use Clear to start empty. A valid check contains 20 to 2,500 words. The browser counts words, splits the text into sentences and compares observable writing patterns. It looks for transitions such as “furthermore” and “in conclusion”, formal openings such as “it is important to note”, repeated words, similar sentence lengths, common function words and limited lexical variation. Each cue has a fixed weight in the disclosed heuristic. The overall score combines sentence cues, rhythm and repetition into one percentage. This is a deterministic writing-pattern calculation, not a neural classifier and not an estimate of perplexity or burstiness from a language model.",
       "steps": [
         {
-          "title": "Paste a draft or load the sample",
-          "body": "Drop in an English essay, paragraph or application draft up to 2,500 words. Nothing is sent to a server for the free scan, so your unpublished work stays on your own device."
+          "title": "Run the same draft again after editing",
+          "body": "Every press recalculates the current textarea contents, even when the word count is unchanged. The score and highlighted sentences update together."
         },
         {
-          "title": "Read the score and sentence highlights",
-          "body": "You get an overall 0–100 likelihood score alongside highlights on the specific sentences that read as formulaic, overly uniform or heavily templated."
-        },
-        {
-          "title": "Revise with the reason in view",
-          "body": "Each highlight names the stylistic habit behind it and suggests one concrete edit, such as adding a specific example from your argument or varying a string of short, identical sentences."
-        },
-        {
-          "title": "Recheck before you submit",
-          "body": "Edit and run the draft again to see whether the flagged passages changed. Longer chapters, Word or PDF uploads and downloadable reports are covered by [Pro and Studio plans](/pricing/)."
+          "title": "Read the reasons, not just the percentage",
+          "body": "Each highlighted sentence names its strongest cues. A passage may need a more specific opening, less repetition or a different rhythm; the tool does not claim to know who wrote it."
         }
       ]
     },
     {
       "id": "limitations-and-privacy",
-      "title": "Limits, false positives and privacy",
-      "body": "No detector can prove who wrote a paragraph, and this pre-check is no exception. Treat a high score as a prompt to review your phrasing, never as a verdict on your work.",
+      "title": "A revision cue with clear limits",
+      "body": "A formulaic passage can be human-written, and a low-scoring passage can still be generated or heavily edited. Short excerpts have little rhythm evidence, lists and dialogue can distort sentence measures, and the heuristic is intended for English. The result therefore cannot prove misconduct, clear a draft for submission or predict an instructor's Turnitin report. Use it to choose sentences for a closer human review. When the Highlight control is selected, cue sentences receive a yellow mark and a written explanation; unhighlighted text is not certified as human.",
       "items": [
-        {
-          "title": "False positives are possible",
-          "body": "A false positive flags human writing as AI. As [Turnitin's own guidance](https://www.turnitin.com/blog/understanding-false-positives-within-our-ai-writing-detection-capabilities) states, an AI score alone does not prove misconduct."
-        },
-        {
-          "title": "Different from school reports",
-          "body": "An AI check is separate from a plagiarism or similarity report. Formal and non-native English can trigger false positives, a bias documented in [AI detection research](https://en.wikipedia.org/wiki/Artificial_intelligence_content_detection)."
-        },
-        {
-          "title": "Independent and private",
-          "body": "Run independently by its owner, with no affiliation to or endorsement by Turnitin, LLC. Free drafts stay in your browser; see our [Privacy Policy](/privacy/) for account data, or [contact us](/contact/) about a wrong highlight."
-        }
+        "Download report creates a UTF-8 .txt file containing the score, word count and every highlighted sentence with its cues.",
+        "The draft never leaves the browser for analysis. No Turnitin account, institutional report or uploaded document is involved.",
+        "The site stores no scan history or generated document. Copy your draft elsewhere before closing or reloading the page."
       ]
     },
     {
       "id": "run-free-check",
-      "title": "Check your draft before you submit",
-      "body": "Paste your English draft into the checker above and review the flagged sentences while you still have time to edit."
+      "title": "Check your own writing patterns before submission",
+      "body": "Paste a complete section or a draft of up to 2,500 words into the same checker above, then run the local pre-check. Start with the highlighted sentences that carry several cues, revise them in your own voice and run the updated text again. Keep the report as a private revision note, not as an authorship certificate.",
+      "items": [
+        "Free: 20–2,500 words per check, sentence highlights and a plain-text report.",
+        "Local: analysis and report generation happen on your device.",
+        "Independent: no affiliation with Turnitin and no prediction of its official score."
+      ]
     }
   ],
   "faq": [
     {
       "question": "Can students check a draft in Turnitin before submitting it?",
-      "answer": "Usually not on demand. Turnitin builds its AI writing detection into the educator workflow and learning management systems, as described on [Turnitin's AI writing page](https://www.turnitin.com/solutions/ai-writing), so access and score visibility depend on your instructor and institution. An independent browser pre-check lets you review your own draft before you hand it in."
+      "answer": "Usually not on demand. Turnitin builds its AI writing detection into the submission and grading workflow used by participating schools and universities. It does not offer a general student-facing pre-check that predicts the report an instructor will receive. This independent checker is for revision before that separate institutional process."
     },
     {
-      "question": "Does a low score guarantee my essay will pass Turnitin?",
-      "answer": "No. This tool gives an independent stylistic estimate, not an official Turnitin result, and no detector can guarantee what another system will flag. It also does not check plagiarism against published sources or rewrite text to evade detection. Your school's own settings and instructor judgment decide the official outcome."
+      "question": "Is this the official Turnitin AI detector?",
+      "answer": "No. This is an independent pre-submission checker for individual writers. It does not connect to Turnitin, access an assignment or gradebook, or reproduce Turnitin's model and report. The percentage shown here belongs only to this site's transparent writing-pattern heuristic."
     },
     {
-      "question": "Do I need an account to use the free check?",
-      "answer": "Your first scan runs anonymously with no sign-up. To keep the free allowance fair, the tool prompts a quick Google sign-in by the third check or when you export. Free results always include the full score, sentence highlights and revision reasons; payment is only asked for longer drafts, file uploads or PDF reports."
+      "question": "Does a high score prove that AI wrote my draft?",
+      "answer": "No. The score is not proof of authorship. Formulaic openings, repeated words, similar sentence lengths and a narrow vocabulary can raise it in human writing, while edited or unusual generated text can receive a low score. Read the highlighted sentences and their reasons rather than treating the percentage as a verdict."
     },
     {
-      "question": "What should I edit in a highlighted sentence?",
-      "answer": "Start with the reason shown beside the highlight. If several sentences share the same length, combine or split a few to change the rhythm. Replace generic transitions with the actual logical link in your argument, and add a concrete detail, citation or example from your own reading. Keep your meaning intact rather than swapping synonyms mechanically."
+      "question": "Does the checker store or upload my draft?",
+      "answer": "No. The analysis runs in JavaScript in your browser, and the report is generated there as a text file. The draft and its sentence highlights are not sent to Turnitin or to this site's contact database. The site records only an anonymous event that a check started and finished, without the draft text."
     },
     {
-      "question": "Is this the same as Turnitin Feedback Studio?",
-      "answer": "No. Turnitin Feedback Studio is the institutional platform instructors use to review similarity reports, comments and grades, with AI writing detection added to that educator workflow. This site is a standalone pre-submission checker for individual writers. It cannot access your school's account, and its score does not appear in any instructor's gradebook."
+      "question": "What can I check for free?",
+      "answer": "You can check an English draft of 20 to 2,500 words, including the supplied public-domain sample or your own pasted text. The complete local score, sentence cues and plain-text report are free, with no account, scan credit, subscription or paid processing tier."
     }
   ],
   "schema": {

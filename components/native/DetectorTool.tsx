@@ -11,7 +11,7 @@ const yieldFrame = () => new Promise<void>((resolve) => setTimeout(resolve, 120)
 
 export default function DetectorTool({ language = "en" }: { language?: string }) {
   const s = uiStringsFor(language);
-  const [text, setText] = useState("");
+  const [text, setText] = useState(SAMPLE);
   const [state, setState] = useState<RunState>("idle");
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<DraftAnalysis | null>(null);
@@ -20,6 +20,8 @@ export default function DetectorTool({ language = "en" }: { language?: string })
   const resultRef = useRef<HTMLDivElement>(null);
   const count = wordsIn(text).length;
   const ready = count >= MIN_WORDS && count <= MAX_WORDS;
+  // An empty draft remains pressable so the tool can show its required inline validation.
+  const unavailable = state === "working" || (count > 0 && !ready);
   const primaryLabel = state === "working" ? s.checking : !text.trim() ? s.addDraft : count < MIN_WORDS ? s.addEighty : count > MAX_WORDS ? s.reduceDraft : s.checkDraftAction;
 
   function updateText(value: string) {
@@ -53,7 +55,7 @@ export default function DetectorTool({ language = "en" }: { language?: string })
   }
 
   return (
-    <section id="tool" className={`ss-tool detector-frame ${result ? "has-result" : ""}`} aria-label={s.toolAriaLabel} data-capability="local-draft-precheck" data-operation="analyze" data-state={state} data-error={state === "error" ? "true" : undefined} data-task-reason={state === "error" ? (count > MAX_WORDS ? "too_long" : count < MIN_WORDS ? "too_short" : "analysis_failed") : undefined}>
+    <section id="tool" className={`ss-tool detector-frame ${result ? "has-result" : ""}`} aria-label={s.toolAriaLabel} data-capability="local-draft-precheck" data-operation="tool-spec" data-state={state} data-error={state === "error" ? "true" : undefined} data-task-reason={state === "error" ? (count > MAX_WORDS ? "too_long" : count < MIN_WORDS ? "too_short" : "analysis_failed") : undefined}>
       <div className="ss-tool-body">
       <div className="detector-grid">
         <div className="draft-editor">
@@ -62,9 +64,9 @@ export default function DetectorTool({ language = "en" }: { language?: string })
           <div className="editor-under"><button type="button" className="text-action" data-shipsite-example onClick={() => updateText(SAMPLE)}>{s.loadSample}</button><span className="sample-credit" data-shipsite-example-credit>{s.sampleCredit} <a href="https://www.gutenberg.org/ebooks/7256" target="_blank" rel="noreferrer">Project Gutenberg</a></span></div>
           <p id="draft-hint" className="field-hint">{s.wordHint}</p>
           {state === "working" ? <div className="working-block" role="status" aria-live="polite"><div className="working-line"><span>{progress < 75 ? s.readingRhythm : s.mappingCues}</span><strong>{progress}%</strong></div><div className="progress-track" role="progressbar" aria-label={s.checking} aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}><span style={{ width: `${progress}%` }} /></div></div> : null}
-          <button type="button" className={`primary-action detector-submit${!ready ? " is-not-ready" : ""}`} data-tool-action="primary" data-jtbd-action data-action="run" aria-disabled={!ready || state === "working" ? "true" : undefined} aria-busy={state === "working"} onClick={run}>{primaryLabel}</button>
+          <button type="button" className={`primary-action detector-submit${!ready ? " is-not-ready" : ""}`} data-tool-action="primary" data-tool-primary data-jtbd-action data-action="run" aria-disabled={unavailable ? "true" : undefined} aria-busy={state === "working"} onClick={run}>{primaryLabel}</button>
           <p className="privacy-hint">{s.localHint}</p>
-          {error ? <p id="draft-error" className="tool-error" role="alert">{error}</p> : null}
+          {error ? <p id="draft-error" className="tool-error" role="alert" data-tool-error>{error}</p> : null}
         </div>
         {result ? <div className="detector-result" data-tool-output data-state="result" ref={resultRef} tabIndex={-1} aria-live="polite">
           <div className="result-heading"><div><p className="result-kicker">{s.reviewResult}</p><h2>{result.band}</h2></div><div className="score-block" role="group" aria-label={`${s.patternScore}: ${result.score} ${s.outOfHundred}`}><span className="score-caption">{s.patternScore}</span><strong>{result.score}</strong><span>/100</span></div></div>
