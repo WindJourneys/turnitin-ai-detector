@@ -22,6 +22,36 @@ export function PrivacyPage({ content, config }: NativeRouteProps) {
               <div className="local-flow" role="img" aria-label={ui.localFlowLabel}>
                 <span>{ui.localFlowDraft}</span><span>{ui.localFlowChecks}</span><span>{ui.localFlowResult}</span>
               </div>
+            ) : section.id === "paid-accounts-and-files" ? (
+              <div className="privacy-summary">
+                <strong>{ui.privacyPaidAsideTitle}</strong>
+                <dl className="privacy-facts">
+                  <div><dt>{ui.privacyPaidAccountLabel}</dt><dd>{ui.privacyPaidAccount}</dd></div>
+                  <div><dt>{ui.privacyPaidUsageLabel}</dt><dd>{ui.privacyPaidUsage}</dd></div>
+                  <div><dt>{ui.privacyPaidFilesLabel}</dt><dd>{ui.privacyPaidFiles}</dd></div>
+                  <div><dt>{ui.privacyPaidCardLabel}</dt><dd>{ui.privacyPaidCard}</dd></div>
+                </dl>
+              </div>
+            ) : section.id === "cookies-and-sharing" ? (
+              <div className="privacy-summary">
+                <strong>{ui.privacySharingAsideTitle}</strong>
+                <ul>
+                  <li>{ui.privacySharingLocal}</li>
+                  <li>{ui.privacySharingCookies}</li>
+                  <li>{ui.privacySharingLogs}</li>
+                  <li>{ui.privacySharingSale}</li>
+                </ul>
+              </div>
+            ) : section.id === "your-choices" ? (
+              <div className="privacy-summary">
+                <strong>{ui.privacyChoicesAsideTitle}</strong>
+                <ul>
+                  <li>{ui.privacyChoicesRequest}</li>
+                  <li>{ui.privacyChoicesVerify}</li>
+                  <li>{ui.privacyChoicesCancel}</li>
+                  <li>{ui.privacyChoicesUpdates}</li>
+                </ul>
+              </div>
             ) : undefined}
           />
         ))}

@@ -24,6 +24,7 @@ export const TOOL_STRINGS = {
   noFilterMatches: "No sentences match this filter.",
   reviewLead: "Reasons you can revise",
   startAgain: "Start again",
+  moreOptions: "More options",
   downloadReport: "Download report (.txt)",
   words: "Words",
   wordHint: "20–2,500 words",

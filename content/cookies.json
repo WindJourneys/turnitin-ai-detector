@@ -14,7 +14,7 @@
     {
       "id": "essential-cookies",
       "title": "Essential cookies we set",
-      "body": "The free browser check runs without sign-in and does not need an account cookie. If you sign in for a paid plan, we set only the cookies needed to run your session.",
+      "body": "If you sign in for a paid plan, we set only the cookies needed to run your session.",
       "items": [
         {
           "title": "Sign-in session",
