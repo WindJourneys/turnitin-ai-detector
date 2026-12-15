@@ -1,0 +1,16 @@
+{
+  "name": "Turnitin AI Detector",
+  "short_name": "Turnitin AI Detector",
+  "description": "Check your English draft locally in your browser before you submit. Get an independent AI-writing risk score, sentence highlights and clear revision tips.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#eaf3f1",
+  "theme_color": "#eaf3f1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "title": "Terms of Service | Turnitin AI Detector",
+  "description": "The terms for using Turnitin AI Detector: what the independent score means, acceptable use and academic integrity, paid plans, and our independence from Turnitin.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of Turnitin AI Detector, an independent pre-submission writing tool run by its owner. By using the site or buying a plan, you agree to them.",
+  "ctas": [
+    {
+      "label": "Run a free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service provides",
+      "body": "Turnitin AI Detector offers a free in-browser check for English drafts and optional paid plans with higher limits, file uploads, and PDF reports.",
+      "items": [
+        {
+          "title": "Free check",
+          "body": "You can paste an English draft or load a sample to receive a 0–100 AI-writing likelihood score, sentence-level highlights, and plain-language stylistic reasons."
+        },
+        {
+          "title": "Paid plans",
+          "body": "Paid tiers add monthly check allowances, larger word limits, file uploads, and downloadable PDF reports. Current tiers are listed on the [pricing page](/pricing/)."
+        }
+      ]
+    },
+    {
+      "id": "score-limits",
+      "title": "How to read a score",
+      "body": "Every score is an independent estimate of stylistic likelihood, not a verdict on authorship. No automated detector can guarantee complete accuracy.",
+      "items": [
+        {
+          "title": "What the analysis reads",
+          "body": "The tool looks at patterns such as perplexity (how predictable word choices are), sentence length variation, and formulaic transitions, then explains why sentences stood out."
+        },
+        {
+          "title": "Where false positives happen",
+          "body": "Careful academic prose, technical explanations, and writing by non-native English writers can use uniform phrasing that resembles machine output."
+        },
+        {
+          "title": "No sole basis for decisions",
+          "body": "Never treat a score or highlight as proof of misconduct, a reason to fail a student, or a substitute for reading the work and its drafts."
+        }
+      ]
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use and academic integrity",
+      "body": "Use the feedback to improve your own writing and follow the rules of your school, publisher, or workplace.",
+      "items": [
+        {
+          "title": "Your responsibility",
+          "body": "You are responsible for how you use AI assistance and for disclosing it where your institution's academic integrity policy requires disclosure."
+        },
+        {
+          "title": "Prohibited uses",
+          "body": "Do not use the site for unlawful activity, to infringe others' rights, to probe or disrupt the service, or to rewrite work for the purpose of deceiving an instructor or detector."
+        }
+      ]
+    },
+    {
+      "id": "independence",
+      "title": "Independence and trademarks",
+      "body": "Turnitin AI Detector is an independent site run by its owner. It is not affiliated with, sponsored by, or endorsed by Turnitin.",
+      "items": [
+        {
+          "title": "Nominative use of the name",
+          "body": "[Turnitin](https://www.turnitin.com/) is an institutional academic-integrity platform and a trademark of its respective owner. We use the name only so visitors know what kind of pre-submission check this is."
+        },
+        {
+          "title": "No official reports",
+          "body": "Results from this site are not Turnitin reports and cannot be submitted as official institutional similarity or AI-writing records."
+        }
+      ]
+    },
+    {
+      "id": "billing-and-changes",
+      "title": "Billing, liability, and changes",
+      "body": "Paid subscriptions renew until cancelled, and you can stop a renewal at any time under our [refund and cancellation policy](/refund/).",
+      "items": [
+        {
+          "title": "Liability",
+          "body": "The service is provided as is. To the extent the law allows, we are not liable for grades, academic decisions, or losses arising from reliance on a score."
+        },
+        {
+          "title": "Updates and contact",
+          "body": "We may update these terms by posting a revised version here. Questions about these terms can be sent through our [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "description": "The terms for using Turnitin AI Detector: what the independent score means, acceptable use and academic integrity, paid plans, and our independence from Turnitin.",
+    "url": "https://site.example/terms/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}

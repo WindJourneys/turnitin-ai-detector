@@ -1,0 +1,84 @@
+{
+  "title": "Cookie Policy | Turnitin AI Detector",
+  "description": "Turnitin AI Detector uses only essential cookies for sign-in, security, and plan status. Read what we set, what we never track, and how to manage cookies.",
+  "h1": "Cookie Policy",
+  "heroText": "Turnitin AI Detector does not use advertising or cross-site tracking cookies. This page lists the essential cookies the site relies on and how you can control them in your browser.",
+  "ctas": [
+    {
+      "label": "Run a free check",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "essential-cookies",
+      "title": "Essential cookies we set",
+      "body": "The free browser check runs without sign-in and does not need an account cookie. If you sign in for a paid plan, we set only the cookies needed to run your session.",
+      "items": [
+        {
+          "title": "Sign-in session",
+          "body": "Keeps you signed in as you move between pages and lets the site recognize your account on your next visit until you sign out or the session expires."
+        },
+        {
+          "title": "Security and integrity",
+          "body": "Helps protect sign-in and checkout requests against cross-site forgery, automated abuse, and unauthorized access to your account."
+        },
+        {
+          "title": "Plan and usage state",
+          "body": "Remembers your active plan and monthly usage state so the tool applies the right word limit, upload allowance, and report access."
+        }
+      ]
+    },
+    {
+      "id": "what-we-do-not-use",
+      "title": "What we do not use cookies for",
+      "body": "We keep cookie use narrow on purpose. Your reading and writing activity is not packaged into an advertising profile.",
+      "items": [
+        {
+          "title": "No ad trackers",
+          "body": "We do not place third-party advertising cookies, sell browsing data, or follow you across other websites to target ads."
+        },
+        {
+          "title": "No draft profiling",
+          "body": "Running the free browser check does not set cookies that record the text you paste or the score you receive."
+        }
+      ]
+    },
+    {
+      "id": "managing-cookies",
+      "title": "Managing cookies in your browser",
+      "body": "You can view, block, or delete cookies in your browser settings at any time. Blocking essential cookies has one main trade-off.",
+      "items": [
+        {
+          "title": "Effect on paid accounts",
+          "body": "If you block essential cookies, you will not be able to stay signed in or complete checkout on a [paid plan](/pricing/), though the free browser check still works without an account."
+        },
+        {
+          "title": "Clearing stored data",
+          "body": "Deleting cookies signs you out and resets local preferences. It does not delete your account or uploaded reports; see the [privacy policy](/privacy/) to request deletion."
+        },
+        {
+          "title": "Questions about cookies",
+          "body": "If a browser extension or strict cookie setting breaks sign-in or checkout, send your browser version and the page address through our [contact page](/contact/)."
+        }
+      ]
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Cookie Policy",
+    "description": "Turnitin AI Detector uses only essential cookies for sign-in, security, and plan status. Read what we set, what we never track, and how to manage cookies.",
+    "url": "https://site.example/cookies/",
+    "isPartOf": {
+      "@type": "WebSite",
+      "name": "Turnitin AI Detector",
+      "url": "https://site.example/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Turnitin AI Detector"
+    }
+  }
+}
