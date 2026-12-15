@@ -207,8 +207,8 @@ async function contactRoute(request, env, url) {
   if (typeof email !== "string" || !EMAIL.test(email) || email.length > 320) return json({ error: "invalid_email" }, 400);
   if (typeof message !== "string" || message.trim().length < 10 || message.length > 10000) return json({ error: "invalid_message" }, 400);
   if (!env.DB) return json({ error: "database_unavailable" }, 503);
-  if (await rateLimit(env, request, "contact", 20, 3600)) return json({ error: "rate_limited" }, 429);
-  const payload = { email, message, ...(typeof rest.name === "string" ? { name: rest.name.slice(0, 160) } : {}) };
+  if (await rateLimit(env, request, "contact", 100, 3600)) return json({ error: "rate_limited" }, 429);
+  const payload = { name: typeof rest.name === "string" ? rest.name.slice(0, 160) : "", email, message };
   await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, created_at) VALUES (?, ?, ?, ?)").bind(randomId("msg_"), String(body.value.path || new URL(url).pathname).slice(0, 300), JSON.stringify(payload), new Date().toISOString()).run();
   return json({ ok: true, stored: true }, 201);
 }

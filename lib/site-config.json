@@ -711,14 +711,6 @@
     "requiresBilling": false
   },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in",
-      "payment_platform"
-    ]
-  },
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -908,5 +900,13 @@
       ]
     }
   ],
-  "footerNote": "Independent pre-submission estimates, not official Turnitin reports. Not affiliated with, sponsored by, or endorsed by Turnitin."
+  "footerNote": "Independent pre-submission estimates, not official Turnitin reports. Not affiliated with, sponsored by, or endorsed by Turnitin.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in",
+      "payment_platform"
+    ]
+  }
 }

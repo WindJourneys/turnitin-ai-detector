@@ -12,7 +12,9 @@ type Table = { caption: string; columns: string[]; rows: Array<{ cells: string[]
 
 const FREE_FEATURES = ["20–2,500 words per check", "Score and sentence reasons", "TXT summary download"];
 const PRO_FEATURES = ["Up to 30,000 words per check", "Word and PDF imports planned", "PDF reports planned"];
+const PRO_YEARLY_FEATURES = ["Same Pro checks up to 30,000 words", "Word and PDF imports (planned)", "PDF reports (planned)"];
 const STUDIO_FEATURES = ["Up to 100,000 words per check", "Batches up to 50 files planned", "Priority support planned"];
+const STUDIO_YEARLY_FEATURES = ["Same Studio checks up to 100,000 words", "Batches up to 50 files (planned)", "Priority support (planned)"];
 
 export function PricingPage() {
   const ui = uiStringsFor("en");
@@ -63,7 +65,7 @@ export function PricingPage() {
             price="$7.50"
             period="/month"
             terms={ui.planProYearlyTerms}
-            features={PRO_FEATURES}
+            features={PRO_YEARLY_FEATURES}
             action={comingSoon}
           />
           <PlanCard
@@ -72,7 +74,7 @@ export function PricingPage() {
             price="$15.83"
             period="/month"
             terms={ui.planStudioYearlyTerms}
-            features={STUDIO_FEATURES}
+            features={STUDIO_YEARLY_FEATURES}
             action={comingSoon}
           />
         </Plans>
