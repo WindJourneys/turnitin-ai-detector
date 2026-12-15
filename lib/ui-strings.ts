@@ -69,6 +69,7 @@ const STRINGS = {
   contactSending: "Sending your message…",
   contactSuccess: "Message stored. The support team can reply to the email you provided.",
   contactError: "The message was not stored. Check your connection and try again, or email the address beside the form.",
+  contactRateLimited: "Too many messages were sent recently. Wait a little while and try again.",
   contactSubmit: "Send message",
   contactSendAnother: "Send another message",
   contactFormTitle: "Send a support message",

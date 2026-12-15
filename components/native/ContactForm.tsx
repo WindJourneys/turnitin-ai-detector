@@ -21,6 +21,11 @@ export function ContactForm({ language = "en" }: { language?: string }) {
         body: JSON.stringify({ email: data.get("email"), message: data.get("message"), company: data.get("company"), path: "/contact/" }),
       });
       const result = await response.json() as { ok?: boolean; stored?: boolean; error?: string };
+      if (response.status === 429 || result.error === "rate_limited") {
+        setState("error");
+        setStatus(strings.contactRateLimited);
+        return;
+      }
       if (!response.ok || !result.ok || !result.stored) throw new Error(result.error || "request_failed");
       setState("success");
       setStatus(strings.contactSuccess);

@@ -20,4 +20,4 @@ _(none yet)_
 _(none yet)_
 
 ## Lessons
-_(none yet)_
+- 2026-12-15 · Preview D1 rate_limits rows persist across verify_live runs for 24h when keyed by runner IP; QA real-use steps + Chromium/WebKit verify scripts share that IP. — why: A 5-per-24h contact rate limit caused WebKit verify_live to fail with 429 after earlier passes; keep form rate limits at >=20/hour on preview and clear or account for shipsite_rate_limits when debugging. (from run_173c9649-7e7)

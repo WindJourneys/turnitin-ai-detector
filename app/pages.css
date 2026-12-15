@@ -61,7 +61,7 @@
 .terms-section .ss-points li + li { margin-top: 14px; }
 .files-policy,
 .terms-acceptable-use,
-.refund-when-we-refund { background: #e8eee8; }
+main .ss-section.refund-when-we-refund { background: #e8eee8; }
 .local-flow,
 .score-legend,
 .renewal-example {
@@ -115,12 +115,12 @@
 .cookie-section ul { max-width: 72ch; }
 .cookie-section li + li { margin-top: 10px; }
 
-.ss-closing { background: transparent; color: #fff; }
+.ss-closing { color: #fff; }
+main .ss-section.ss-closing { background: var(--ink); }
 .ss-closing > .ss-container {
   box-sizing: border-box;
-  padding: 32px;
-  border-radius: var(--radius-l);
-  background: var(--ink);
+  padding: 0;
+  background: transparent;
 }
 .ss-closing .ss-head h2 { color: #fff; }
 .ss-closing .ss-lead { color: #e3eeeb; }
@@ -172,7 +172,7 @@
 .contact-direct p { color: #dce9e5; }
 .contact-direct .quiet-link { display: inline-block; margin-top: 12px; color: #fff; }
 .contact-topics-section,
-.contact-limits-section { background: var(--surface); }
+main .ss-section.contact-limits-section { background: var(--surface); }
 .contact-privacy-note .ss-container { max-width: 900px; }
 
 /* Pricing is a conventional buyer's page, even while paid checkout is unavailable. */
@@ -198,7 +198,7 @@
 .ss-periods { display: inline-flex; gap: 4px; padding: 4px; border-radius: 12px; background: #dfe8e2; }
 .ss-periods label { min-height: 44px; padding: 9px 18px; border-radius: 8px; cursor: pointer; color: var(--ink); }
 .ss-periods input { accent-color: var(--ink); }
-.pricing-comparison { background: #e8eee8; }
+main .ss-section.pricing-comparison { background: #e8eee8; }
 .pricing-faq .ss-faq { max-width: 900px; }
 .pricing-faq details { padding: 16px 0; }
 .pricing-faq summary { min-height: 44px; cursor: pointer; color: var(--ink); font-weight: 700; }
@@ -219,5 +219,5 @@
   .contact-form, .contact-direct { padding: 20px; }
   .contact-grid { gap: 20px; }
   .ss-plan { padding: 22px; }
-  .ss-closing > .ss-container { padding: 24px 20px; }
+  .ss-closing > .ss-container { padding: 0; }
 }
