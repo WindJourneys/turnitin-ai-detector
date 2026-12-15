@@ -103,6 +103,16 @@ const STRINGS = {
   proFeatureReports: "30 file uploads and PDF reports per month",
   studioFeatureScans: "200 checks per month",
   studioFeatureWords: "100,000 words per check",
+  planMonthly: "Monthly",
+  planYearly: "Yearly",
+  planForever: "free forever",
+  planFirstMonth: "first month",
+  planStartFree: "Start free check",
+  salesPaused: "Paid plans are not on sale yet",
+  planProMonthlyTerms: "$4.50 for the first month, then $9/month. Cancel anytime.",
+  planProYearlyTerms: "$90 billed yearly ($7.50/month equivalent; $108 at monthly rates). Cancel anytime.",
+  planStudioYearlyTerms: "$190 billed yearly ($15.83/month equivalent; $228 at monthly rates). Cancel anytime.",
+  planPlannedMonthly: "Planned at $19/month. Not on sale today.",
 
 } as const satisfies Record<string, string | ((...args: never[]) => string)>;
 export type UiLanguage = "en";
