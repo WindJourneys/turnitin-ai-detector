@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { analyzeDraft, MAX_WORDS, MIN_WORDS, reportFor, wordsIn, type DraftAnalysis } from "../../lib/draft-analysis";
+import { analyzeDraft, countDraftWords, MAX_WORDS, MIN_WORDS, reportFor, type DraftAnalysis } from "../../lib/draft-analysis";
 import { uiStringsFor } from "../../lib/ui-strings";
 type RunState = "idle" | "working" | "success" | "error";
 
@@ -16,23 +16,25 @@ export default function DetectorTool({ language = "en" }: { language?: string })
   const [progress, setProgress] = useState(0);
   const [result, setResult] = useState<DraftAnalysis | null>(null);
   const [error, setError] = useState("");
+  const [filter, setFilter] = useState<"all" | "transition" | "opening">("all");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   const resultRef = useRef<HTMLDivElement>(null);
-  const count = wordsIn(text).length;
+  const count = countDraftWords(text);
   const ready = count >= MIN_WORDS && count <= MAX_WORDS;
-  // An empty draft remains pressable so the tool can show its required inline validation.
-  const unavailable = state === "working" || (count > 0 && !ready);
-  const primaryLabel = state === "working" ? s.checking : !text.trim() ? s.addDraft : count < MIN_WORDS ? s.addEighty : count > MAX_WORDS ? s.reduceDraft : s.checkDraftAction;
+  // An empty or out-of-range draft remains pressable so the tool shows its inline validation.
+  const unavailable = state === "working";
+  const primaryLabel = state === "working" ? s.checking : !text.trim() ? s.addDraft : count < MIN_WORDS ? s.addTwenty : count > MAX_WORDS ? s.reduceDraft : s.checkDraftAction;
+  const visibleFindings = result ? result.findings.filter((finding) => filter === "all" || finding.cues.some((cue) => cue.code === filter)) : [];
 
   function updateText(value: string) {
-    setText(value); setResult(null); setError(""); setState("idle"); setProgress(0);
+    setText(value); setResult(null); setError(""); setState("idle"); setProgress(0); setFilter("all");
   }
   async function run() {
     if (state === "working") return;
     if (!ready) {
       setError(!text.trim() ? s.emptyDraft : count > MAX_WORDS ? s.tooLong : s.tooShort); setState("error"); textareaRef.current?.focus(); return;
     }
-    setError(""); setResult(null); setState("working"); setProgress(15);
+    setFilter("all"); setError(""); setResult(null); setState("working"); setProgress(15);
     await yieldFrame();
     try {
       const analysis = analyzeDraft(text);
@@ -74,7 +76,7 @@ export default function DetectorTool({ language = "en" }: { language?: string })
           <dl className="analysis-stats"><div><dt>{s.sentences}</dt><dd>{result.sentenceCount}</dd></div><div><dt>{s.averageLength}</dt><dd>{result.averageSentenceWords}</dd></div><div><dt>{s.transitions}</dt><dd>{result.transitionCount}</dd></div></dl>
           <div className="result-actions"><button type="button" className="download-action" data-shipsite-export="txt" onClick={downloadReport}>{s.downloadReport}</button><button type="button" className="text-action" onClick={() => { updateText(""); textareaRef.current?.focus(); }}>{s.startAgain}</button></div>
           <p className="result-disclaimer">{s.disclaimer}</p>
-          <div className="sentence-review"><h3>{s.reviewLead}</h3><p className="review-subheading">{result.findings.length ? s.sentencesToReview : s.noFlags}</p>{result.findings.length ? <ol>{result.findings.slice(0, 5).map((finding) => <li key={finding.number}><span className="sentence-number">{s.sentence} {finding.number}</span><blockquote>{finding.text}</blockquote><ul>{finding.cues.map((cue) => <li key={cue.code}><strong>{cue.code === "transition" ? s.formulaicTransitions : cue.code === "rhythm" ? s.uniformLength : cue.code === "opening" ? s.repeatedOpening : s.repeatedWords}</strong><span>{cue.detail}</span></li>)}</ul></li>)}</ol> : <p>{s.noFlagsExplanation}</p>}{result.findings.length > 5 ? <p className="more-cues">{s.moreCues(result.findings.length - 5)}</p> : null}</div>
+          <div className="sentence-review"><h3>{s.reviewLead}</h3><p className="review-subheading">{result.findings.length ? s.sentencesToReview : s.noFlags}</p>{result.findings.length ? <><div className="report-filters" role="group" aria-label={s.reviewResult}><button type="button" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>{s.allFindings} ({result.findings.length})</button><button type="button" aria-pressed={filter === "transition"} onClick={() => setFilter("transition")}>{s.formulaicTransitions} ({result.findings.filter((item) => item.cues.some((cue) => cue.code === "transition")).length})</button><button type="button" aria-pressed={filter === "opening"} onClick={() => setFilter("opening")}>{s.repeatedOpening} ({result.findings.filter((item) => item.cues.some((cue) => cue.code === "opening")).length})</button></div>{visibleFindings.length ? <ol>{visibleFindings.slice(0, 5).map((finding) => <li key={finding.number}><span className="sentence-number">{s.sentence} {finding.number}</span><blockquote>{finding.text}</blockquote><ul>{finding.cues.map((cue) => <li key={cue.code}><strong>{cue.code === "transition" ? s.formulaicTransitions : cue.code === "rhythm" ? s.uniformLength : cue.code === "opening" ? s.repeatedOpening : s.repeatedWords}</strong><span>{cue.detail}</span></li>)}</ul></li>)}</ol> : <p className="filter-empty">{s.noFilterMatches}</p>}{visibleFindings.length > 5 ? <p className="more-cues">{s.moreCues(visibleFindings.length - 5)}</p> : null}</> : <p>{s.noFlagsExplanation}</p>}</div>
         </div> : null}
       </div>
       </div>

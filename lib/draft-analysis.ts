@@ -34,6 +34,10 @@ const TRANSITIONS = [
 ];
 const STOP_WORDS = new Set("a an the and or but if then than that this these those of to in on at by for from with as is are was were be been being it its his her their our your my we you he she they i not no so do does did have has had can could will would should may might must".split(" "));
 
+export function countDraftWords(text: string): number {
+  return text.trim() ? text.trim().split(/\s+/).length : 0;
+}
+
 export function wordsIn(text: string): string[] {
   return text.match(/[\p{L}\p{N}]+(?:[’'\-][\p{L}\p{N}]+)*/gu) ?? [];
 }
@@ -69,8 +73,9 @@ function splitSentences(text: string): Array<{ text: string; start: number; end:
  */
 export function analyzeDraft(text: string): DraftAnalysis {
   const words = wordsIn(text);
-  if (words.length < MIN_WORDS) throw new Error("too_short");
-  if (words.length > MAX_WORDS) throw new Error("too_long");
+  const wordCount = countDraftWords(text);
+  if (wordCount < MIN_WORDS) throw new Error("too_short");
+  if (wordCount > MAX_WORDS) throw new Error("too_long");
   const sentences = splitSentences(text);
   if (!sentences.length) throw new Error("no_sentences");
 
@@ -134,7 +139,7 @@ export function analyzeDraft(text: string): DraftAnalysis {
     .sort((a, b) => b.cues.length - a.cues.length || a.number - b.number);
 
   return {
-    score, band, wordCount: words.length, sentenceCount: sentences.length,
+    score, band, wordCount, sentenceCount: sentences.length,
     averageSentenceWords: Math.round(mean * 10) / 10,
     lengthVariation: Math.round(coefficient * 100),
     transitionCount, repeatedOpeningCount, repeatedWordCount, findings,
@@ -153,9 +158,15 @@ export function reportFor(text: string, analysis: DraftAnalysis): string {
     "Sentence revision cues",
   ];
   if (!analysis.findings.length) lines.push("No sentence crossed the stated transition, opening, rhythm, or repetition cues. This does not prove human authorship.");
+  const cueLabels: Record<CueCode, string> = {
+    transition: "Formulaic transitions",
+    opening: "Repeated sentence opening",
+    rhythm: "Uniform sentence length",
+    repetition: "Repeated content words",
+  };
   for (const finding of analysis.findings) {
     lines.push("", `Sentence ${finding.number}: ${finding.text}`);
-    finding.cues.forEach((cue) => lines.push(`- ${cue.detail}`));
+    finding.cues.forEach((cue) => lines.push(`- ${cueLabels[cue.code]}: ${cue.detail}`));
   }
   lines.push("", "How the score is formed", "Stock transitions contribute up to 30 points, repeated sentence openings up to 25, unusually even sentence lengths up to 25, and repeated content words up to 20. Counts are normalized for draft length. The score is an independent editing prompt only.", "", `Draft reviewed (kept only in your downloaded report):\n${text}`);
   return lines.join("\n");

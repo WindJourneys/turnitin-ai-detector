@@ -25,7 +25,7 @@ async function open(route) { await page.goto(new URL(route, base).href, { waitUn
 const editor = () => page.locator('textarea[name="draft"]');
 const root = () => page.locator('[data-capability="local-draft-precheck"]');
 const primary = () => page.locator("[data-tool-primary]");
-async function run(text) { await editor().fill(text); await primary().click(); await page.waitForFunction(() => ["success", "error"].includes(document.querySelector('[data-capability="local-draft-precheck"]')?.getAttribute("data-state") || "")); }
+async function run(text) { await editor().fill(text); await primary().click({ force: true }); await page.waitForFunction(() => ["success", "error"].includes(document.querySelector('[data-capability="local-draft-precheck"]')?.getAttribute("data-state") || "")); }
 async function success(text) { await run(text); if (await root().getAttribute("data-state") !== "success") throw new Error(await root().locator("[data-tool-error]").textContent()); await page.locator("[data-tool-output]").waitFor(); }
 const formulaic = "In conclusion, technology plays an important role in modern society. Firstly, this essay will discuss the main points. Moreover, it is important to note that many factors matter. In summary, these issues require further research.";
 
@@ -46,7 +46,7 @@ try {
   }
 
   await page.getByRole("button", { name: "Clear draft", exact: true }).click();
-  await primary().click();
+  await primary().click({ force: true });
   await page.waitForFunction(() => document.querySelector('[data-capability="local-draft-precheck"]')?.getAttribute("data-state") === "error");
   record("empty validation", (await page.locator("[data-tool-error]").textContent()).includes("Paste an English draft"));
   await run("Only three words.");
@@ -55,21 +55,21 @@ try {
   record("over-limit validation", (await page.locator("[data-tool-error]").textContent()).includes("2,500"));
   await success(formulaic);
   const output = page.locator("[data-tool-output]");
-  record("sentence reasons", await output.locator("li").count() === 4 && (await output.textContent()).includes("Formulaic transitions"), `${await output.getAttribute("data-flag-count")} highlighted sentences`);
+  record("sentence reasons", await output.locator(".sentence-review > ol > li").count() === 4 && (await output.textContent()).includes("Formulaic transitions"), `${await output.getAttribute("data-flag-count")} highlighted sentences`);
   const desktopBounds = await page.evaluate(() => {
-    const selectors = ['textarea[name="draft"]', "[data-tool-primary]", "[data-tool-output]", '[data-tool-output] button[aria-label="Download report"]'];
+    const selectors = ['textarea[name="draft"]', "[data-tool-primary]", "[data-tool-output]", '[data-tool-output] [data-shipsite-export="txt"]'];
     return selectors.map((selector) => { const rect = document.querySelector(selector)?.getBoundingClientRect(); return { selector, bottom: rect?.bottom || 0 }; });
   });
   record("desktop loop on first screen", desktopBounds.every((item) => item.bottom > 0 && item.bottom <= 900), JSON.stringify(desktopBounds));
   const filterGroup = output.getByRole("group", { name: "Sentence highlights" });
   await filterGroup.getByRole("button", { name: /Formulaic transitions/ }).click();
-  record("transition filter", await output.locator("li").count() === 4);
-  await filterGroup.getByRole("button", { name: /Repeated openings/ }).click();
-  record("empty filter state", await output.locator("li").count() === 0 && (await output.textContent()).includes("No sentences match this filter"));
+  record("transition filter", await output.locator(".sentence-review > ol > li").count() === 4);
+  await filterGroup.getByRole("button", { name: /Repeated sentence opening/ }).click();
+  record("empty filter state", await output.locator(".sentence-review > ol > li").count() === 0 && (await output.textContent()).includes("No sentences match this filter"));
   await filterGroup.getByRole("button", { name: /All findings/ }).click();
-  record("all findings filter", await output.locator("li").count() === 4);
+  record("all findings filter", await output.locator(".sentence-review > ol > li").count() === 4);
   const downloadEvent = page.waitForEvent("download");
-  await output.getByRole("button", { name: "Download report", exact: true }).click();
+  await output.getByRole("button", { name: "Download report (.txt)", exact: true }).click();
   const download = await downloadEvent;
   const buffer = await fs.readFile(await download.path());
   const report = buffer.toString("utf8");
@@ -87,11 +87,13 @@ try {
   await measureOverflow(page, "home after all tool states");
 
   await open("/pricing/");
-  await page.locator("#billing-period-year").check();
-  const yearlyTerms = await page.locator(".plan-terms").allTextContents();
-  record("annual pricing", yearlyTerms.some((text) => text.includes("$90")) && yearlyTerms.some((text) => text.includes("$190")), yearlyTerms.join(" | "));
-  await page.locator("#billing-period-month").check();
-  record("monthly pricing", (await page.locator(".plan-price").allTextContents()).includes("$19"));
+  await page.locator('label:has(input[name="ss-billing"][value="year"])').click();
+  const yearlyTerms = await page.locator(".ss-plan[data-billing='year']:not([hidden]) .ss-plan-terms").allTextContents();
+  const yearlyAmounts = await page.locator(".ss-plan[data-billing='year']:not([hidden]) .ss-plan-amount").allTextContents();
+  record("annual pricing", yearlyAmounts.includes("$7.50") && yearlyAmounts.includes("$15.83"), [...yearlyAmounts, ...yearlyTerms].join(" | "));
+  await page.locator('label:has(input[name="ss-billing"][value="month"])').click();
+  const monthlyAmounts = await page.locator(".ss-plan[data-billing='month']:not([hidden]) .ss-plan-amount").allTextContents();
+  record("monthly pricing", monthlyAmounts.includes("$4.50") && monthlyAmounts.includes("$19"), monthlyAmounts.join(" | "));
   const faqItems = page.locator(".ss-faq details");
   const faqCount = await faqItems.count();
   for (let index = 0; index < faqCount; index += 1) {
@@ -107,7 +109,7 @@ try {
   await page.locator("#contact-email").fill("reader@example.com");
   await page.locator("#contact-message").fill(`Please confirm that pasted draft text is not uploaded. Verification message ${Date.now()}.`);
   await page.getByRole("button", { name: "Send message", exact: true }).click();
-  await page.waitForFunction(() => document.querySelector("[data-shipsite-status]")?.getAttribute("data-state") !== "working");
+  await page.waitForFunction(() => document.querySelector("[data-shipsite-status]")?.getAttribute("data-state") === "success", null, { timeout: 15000 });
   const contactStatus = await page.locator("[data-shipsite-status]").textContent();
   record("contact storage", contactStatus.includes("stored"), contactStatus);
 
@@ -122,7 +124,7 @@ try {
     await mobile.locator('textarea[name="draft"]').fill(formulaic);
     await mobile.locator("[data-tool-primary]").click();
     await mobile.locator("[data-tool-output]").waitFor();
-    record("phone core flow", await mobile.locator("[data-tool-output] li").count() === 4);
+    record("phone core flow", await mobile.locator("[data-tool-output] .sentence-review > ol > li").count() === 4);
     const mobileLoop = await mobile.evaluate(() => {
       const output = document.querySelector("[data-tool-output]")?.getBoundingClientRect();
       const primary = document.querySelector("[data-tool-primary]")?.getBoundingClientRect();

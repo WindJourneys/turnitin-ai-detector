@@ -12,14 +12,15 @@ let databaseReady = false;
 async function ensureDatabase(env) {
   if (!env?.DB || databaseReady) return;
   await env.DB.exec(`
-    CREATE TABLE IF NOT EXISTS scans (id TEXT PRIMARY KEY, user_key TEXT, file_name TEXT, draft_excerpt TEXT, word_count INTEGER, score INTEGER, sentences INTEGER, findings_json TEXT, status TEXT NOT NULL DEFAULT 'completed', cost_usd REAL NOT NULL DEFAULT 0, created_at TEXT NOT NULL);
-    CREATE INDEX IF NOT EXISTS idx_scans_user_key_created_at ON scans(user_key, created_at);
-    CREATE INDEX IF NOT EXISTS idx_scans_created_at ON scans(created_at);
-    CREATE TABLE IF NOT EXISTS contact_messages (id TEXT PRIMARY KEY, email TEXT NOT NULL, message TEXT NOT NULL, created_at TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS shipsite_users (id TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT, avatar_url TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-    CREATE TABLE IF NOT EXISTS shipsite_sessions (token TEXT PRIMARY KEY, user_id TEXT NOT NULL, expires_at TEXT NOT NULL, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-    CREATE TABLE IF NOT EXISTS shipsite_subscriptions (id TEXT PRIMARY KEY, user_id TEXT, email TEXT, provider TEXT NOT NULL, provider_customer_id TEXT, provider_subscription_id TEXT, tier_id TEXT NOT NULL, status TEXT NOT NULL, current_period_end TEXT, created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, updated_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
-    CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT NOT NULL DEFAULT '{}', occurred_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP);
+    CREATE TABLE IF NOT EXISTS shipsite_users (user_key TEXT PRIMARY KEY, email TEXT NOT NULL UNIQUE, name TEXT, created_at TEXT NOT NULL, updated_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS shipsite_sessions (token TEXT PRIMARY KEY, user_key TEXT NOT NULL REFERENCES shipsite_users(user_key), created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_shipsite_sessions_user ON shipsite_sessions(user_key);
+    CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
+    CREATE INDEX IF NOT EXISTS idx_shipsite_events_created_at ON shipsite_events(created_at);
+    CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_created ON shipsite_events(name, created_at);
+    CREATE TABLE IF NOT EXISTS scans (id TEXT PRIMARY KEY, user_key TEXT REFERENCES shipsite_users(user_key), title TEXT, words INTEGER NOT NULL, score INTEGER NOT NULL, created_at TEXT NOT NULL, client_request_id TEXT);
+    CREATE INDEX IF NOT EXISTS idx_scans_user_created ON scans(user_key, created_at);
     CREATE TABLE IF NOT EXISTS shipsite_rate_limits (key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL DEFAULT 0);
   `);
   databaseReady = true;
@@ -90,6 +91,9 @@ async function authRoute(request, env, url) {
   const path = url.pathname;
   const { id, secret } = googleConfig(env);
   const production = env.SITE_ENV === "production";
+  if (path === "/api/auth/config") {
+    return json({ sign_in_ready: Boolean(id && secret) });
+  }
   if (path === "/api/auth/me") {
     const userKey = await userKeyFor(request, env);
     if (!userKey) return json({ error: "unauthorized" }, 401);
@@ -130,13 +134,13 @@ async function authRoute(request, env, url) {
       const token = crypto.randomUUID() + crypto.randomUUID();
       const expires = new Date(Date.now() + 30 * 86400000).toISOString();
       await env.DB.prepare("INSERT INTO shipsite_sessions (token, user_key, created_at, expires_at) VALUES (?, ?, ?, ?)").bind(token, userKey, now, expires).run();
-      return new Response(null, { status: 302, headers: { location: "/", "set-cookie": sessionCookie(token, production), "cache-control": "no-store" } });
+      return new Response(null, { status: 302, headers: { location: "/", "set-cookie": [sessionCookie(token, production), `shipsite_session_hint=1; Path=/; SameSite=Lax;${production ? " Secure;" : ""} Max-Age=${60 * 60 * 24 * 30}`], "cache-control": "no-store" } });
     } catch { return clean(); }
   }
-  if (path === "/api/auth/signout" && request.method === "POST") {
+  if ((path === "/api/auth/signout" || path === "/api/auth/logout") && request.method === "POST") {
     const token = cookie(request, "__session");
     if (env.DB && token) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE token = ?").bind(token).run();
-    return json({ ok: true }, 200, { "set-cookie": sessionCookie("", production, 0) });
+    return new Response(JSON.stringify({ ok: true }), { status: 200, headers: { ...JSON_HEADERS, "set-cookie": [sessionCookie("", production, 0), "shipsite_session_hint=; Path=/; SameSite=Lax; Max-Age=0"] } });
   }
   return null;
 }
@@ -191,7 +195,7 @@ async function eventRoute(request, env) {
     }
   }
   const now = new Date().toISOString();
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at) VALUES (?, ?, ?, ?, ?)").bind(randomId("evt_"), name, String(path).slice(0, 300), JSON.stringify(clean), now).run();
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomId("evt_"), name, String(path).slice(0, 300), JSON.stringify(clean), typeof sid === "string" && sid ? sid.slice(0, 120) : "", now).run();
   return json({ ok: true }, 202);
 }
 
@@ -214,7 +218,7 @@ export async function handleApi(request, env) {
   const url = new URL(request.url);
   try {
     if (url.pathname.startsWith("/api/auth/")) {
-      if (url.pathname === "/api/auth/signout" && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
+      if ((url.pathname === "/api/auth/signout" || url.pathname === "/api/auth/logout") && request.method !== "POST") return json({ error: "method_not_allowed" }, 405);
       return (await authRoute(request, env, url)) || json({ error: "not_found" }, 404);
     }
     if (url.pathname === "/api/scans") return (await scansRoute(request, env, url)) || json({ error: "method_not_allowed" }, 405);
