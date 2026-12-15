@@ -41,7 +41,7 @@
     {
       "id": "comparison",
       "title": "Compare plan limits",
-      "body": "All tiers share the same in-browser scoring and sentence highlights, and yearly plans keep the same monthly limits as their monthly twins.",
+      "body": "All tiers share the same in-browser scoring and sentence highlights, and yearly plans keep the same monthly limits as their monthly twins. Read [how the AI detector score and sentence signals are calculated](/methodology/).",
       "table": {
         "caption": "Free, Pro and Studio feature and limit comparison",
         "columns": [

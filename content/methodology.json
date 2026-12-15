@@ -1,0 +1,104 @@
+{
+  "title": "AI Detector Methodology: Signals, Scores & Limits",
+  "description": "See how formulaic-writing signals produce a 0–100 score, why AI detectors disagree, what false flags mean, and how the free browser pre-check works.",
+  "h1": "AI detector methodology: what the score measures",
+  "heroText": "AI-writing detectors estimate statistical and linguistic patterns in a draft; they do not prove who wrote it. This pre-check measures a small, disclosed set of formulaic-writing cues and turns them into a score with sentence-level revision cues. Turnitin AI Detector is an independent tool and is not affiliated with, endorsed by or officially connected to Turnitin.",
+  "ctas": [
+    {
+      "label": "Check your draft free",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "signals",
+      "title": "The signals behind the score",
+      "body": "The checker looks for writing habits that can make prose sound mechanically polished: stock phrasing, repeated openings and unusually even rhythm. Each signal has a fixed ceiling, and the weighted cues combine into a 0–100 result. The rules are bounded and inspectable rather than learned from a proprietary model.",
+      "items": [
+        {
+          "title": "What a typical highlight looks like",
+          "body": "A result can show: **“In conclusion, it is important to note that the findings were consistent.”** — *Signal: stock transition phrases.* The accompanying revision cue is to express the finding directly if that reads more naturally. A second passage beginning “The study examines… The study shows… The study finds…” can produce a repeated-opening cue. These examples show why a highlight identifies a pattern, not the passage’s author."
+        }
+      ]
+    },
+    {
+      "id": "score-bands",
+      "title": "How to read the 0–100 bands",
+      "body": "The score describes how many of these particular formulaic patterns the draft contains. It is not a probability of AI authorship, and a higher score is never evidence of misconduct."
+    },
+    {
+      "id": "disagreement",
+      "title": "Why AI detectors disagree",
+      "body": "Commercial services such as Turnitin use proprietary trained models, large reference databases and settings controlled by institutions. This pre-check instead applies a bounded, local rule-based heuristic to formulaic style. Those are different tasks with different inputs, so their outputs need not agree. Read [Turnitin’s AI writing detection capabilities](https://guides.turnitin.com/hc/en-us/articles/22760127837449-AI-writing-detection-capabilities) and its [AI writing detection overview](https://www.turnitin.com/products/features/ai-writing-detection/) for the service’s own description. This independent score neither reproduces nor predicts an official Turnitin result."
+    },
+    {
+      "id": "limits",
+      "title": "False flags and missed cues",
+      "body": "A false positive can occur when structured academic prose or a non-native English writer naturally relies on formal transitions, consistent paragraph structure and repeated technical terms. A false negative can occur when AI-generated text has been edited, or simply has more varied sentences and vocabulary. Vocabulary and rhythm can also vary by discipline, so the same formulaic habit does not carry the same meaning in every draft.",
+      "items": [
+        {
+          "title": "Treat highlights as revision prompts",
+          "body": "A sentence-level highlight means “look here,” not “this was written by AI.” Keep a sentence that is precise and useful, even if it receives a cue. If you are reviewing someone else’s work, combine any concerns with drafts, research records and a conversation rather than treating the result as an accusation."
+        }
+      ]
+    },
+    {
+      "id": "privacy-workflow",
+      "title": "How the private browser check works",
+      "body": "Paste a 20–2,500-word English draft into the homepage checker. The analysis runs in your browser tab: your text is not uploaded, and no account is required. Your score, highlights and explanations appear from the local analysis. If you want a copy, the optional TXT report is also generated locally. For longer documents, file imports and downloadable PDF reports, see [pricing](/pricing/).",
+      "items": [
+        {
+          "title": "A practical pass through a result",
+          "body": "Start with the overall band, then open the highlighted sentences. Read each explanation alongside the sentence rather than reacting to the total. Make only edits that improve the draft, and rerun the check if you want to see how the local pattern cues changed."
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "title": "Revise for the reader, not the detector",
+      "body": "The useful response to a formulaic-pattern result is clearer, more specific writing—not automatic paraphrasing. Follow your institution’s academic-integrity rules throughout your drafting and revision process.",
+      "items": [
+        {
+          "title": "Vary openings and rhythm where clarity improves",
+          "body": "Change a repeated opening when another structure makes the sentence easier to follow. Mix sentence lengths naturally; do not add awkward fragments merely to create variation."
+        },
+        {
+          "title": "Replace stock transitions with natural logic",
+          "body": "Use a connector only when it clarifies the relationship between ideas. Otherwise, let the sentence itself carry the meaning."
+        },
+        {
+          "title": "Add specific evidence",
+          "body": "Replace broad claims with concrete details from your own research, examples or analysis. Cite sources as your course requires."
+        },
+        {
+          "title": "Keep your own argument and process visible",
+          "body": "Preserve drafts and notes, check your institution’s rules on permitted assistance, and use any report as a revision aid rather than a declaration of authorship."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Further methodology questions",
+      "body": "**Last reviewed: 12 December 2026.** Ready to inspect your own draft? [Run the free draft checker](/#tool) and use its highlights as prompts for your next edit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can I submit the TXT report as proof that I wrote my draft?",
+      "answer": "No. The report summarizes the local signals and highlighted passages; it is not an authorship certificate or evidence that either establishes or disproves how a text was written."
+    },
+    {
+      "question": "Can I use the checker for a draft in another language?",
+      "answer": "The pre-check is designed for English drafts. Its phrase and rhythm rules should not be treated as reliable methodology for other languages."
+    },
+    {
+      "question": "Should I always rewrite a highlighted sentence?",
+      "answer": "No. Revise only when the explanation points to a real weakness in clarity, rhythm or specificity. Accurate terminology and purposeful repetition can be appropriate in academic writing."
+    },
+    {
+      "question": "Does the checker rewrite or paraphrase my text?",
+      "answer": "No. It identifies passages associated with its formulaic-writing cues and gives revision prompts; it does not generate replacement prose or provide a rewriting service."
+    }
+  ]
+}

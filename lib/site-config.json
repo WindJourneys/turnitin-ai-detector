@@ -207,6 +207,17 @@
       "verdict": "not_applicable",
       "publicExposure": true,
       "lastModified": "2026-12-12"
+    },
+    {
+      "path": "/methodology/",
+      "contentKey": "methodology",
+      "role": "guide",
+      "title": "AI Detector Methodology: Signals, Scores & Limits",
+      "description": "See how formulaic-writing signals produce a 0–100 score, why AI detectors disagree, what false flags mean, and how the free browser pre-check works.",
+      "index": true,
+      "navLabel": "Methodology",
+      "lastModified": "2026-12-15",
+      "canonical": "/methodology/"
     }
   ],
   "nav": [
@@ -217,6 +228,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Methodology",
+      "href": "/methodology/"
     }
   ],
   "navGroups": [],
@@ -871,6 +886,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Methodology",
+          "href": "/methodology/"
         },
         {
           "label": "Contact",
