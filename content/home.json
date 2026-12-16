@@ -2,7 +2,7 @@
   "title": "Turnitin AI Detector: Free Pre-Submission Check",
   "description": "Turnitin AI Detector is a free browser-based pre-check. Paste an English draft for an independent AI-writing score and sentence-level highlights.",
   "h1": "Turnitin AI Detector: Free Check",
-  "heroText": "Paste an English draft of 20–2,500 words for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
+  "heroText": "Paste an English draft for a free writing-pattern score, sentence-level revision cues and a downloadable report. Your text stays on your device. This is an independent estimate, not an official Turnitin score.",
   "ctas": [
     {
       "label": "Check my draft",
@@ -19,7 +19,7 @@
     {
       "id": "how-it-works",
       "title": "A local pre-check built around your sentences",
-      "body": "This free tool gives you an editing pass before a submission, not an academic-integrity verdict. Paste between 20 and 2,500 English words, or load the public-domain story to try the full-length path. The check runs in this browser tab and returns a transparent 0–100 formulaic-pattern score with the sentences that triggered each cue.",
+      "body": "This free tool gives you an editing pass before a submission, not an academic-integrity verdict. Paste an English draft, or load the public-domain story to try the full-length path. The check runs in this browser tab and returns a transparent 0–100 formulaic-pattern score with the sentences that triggered each cue.",
       "items": [
         {
           "title": "Read the reasons, not just the number",
@@ -53,7 +53,7 @@
       "steps": [
         {
           "title": "Add your English draft",
-          "body": "Paste 20–2,500 words into the editor. The live word count shows when the draft is ready; an empty draft gets a prompt, and an over-limit draft gets a message beside the run button."
+          "body": "Paste your draft into the editor. The live word count shows when the draft is ready; an empty draft gets a prompt, and an over-limit draft gets a message beside the run button."
         },
         {
           "title": "Run the independent check",
@@ -77,7 +77,7 @@
     },
     {
       "question": "What text can I check for free?",
-      "answer": "The current tool accepts English drafts from 20 to 2,500 words. You can paste your own text or load the complete public-domain story The Gift of the Magi. There is no paid processing lane or account requirement in this version."
+      "answer": "The free browser checker accepts short essays and full-length English drafts. You can paste your own text or load the complete public-domain story The Gift of the Magi. There is no paid processing lane or account requirement in this version."
     },
     {
       "question": "What happens to the draft I paste?",
@@ -161,7 +161,7 @@
             "name": "What text can I check for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The current tool accepts English drafts from 20 to 2,500 words. You can paste your own text or load the complete public-domain story The Gift of the Magi. There is no paid processing lane or account requirement in this version."
+              "text": "The free browser checker accepts short essays and full-length English drafts. You can paste your own text or load the complete public-domain story The Gift of the Magi. There is no paid processing lane or account requirement in this version."
             }
           },
           {

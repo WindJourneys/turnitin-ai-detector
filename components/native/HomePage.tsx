@@ -33,14 +33,37 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           <Section key={section.id} id={section.id} title={section.title} band={section.id === "limitations-and-privacy"} className={`home-${section.id}`}>
             {body(section, lang)}
             {section.id === "limitations-and-privacy" ? (
-              <div className="home-signal-map ss-scroll" role="table" aria-label="What the score reads and how to use it">
-                <div role="row" className="home-signal-row home-signal-head"><span role="columnheader">Signal checked locally</span><span role="columnheader">What the report gives back</span></div>
-                {section.items?.map((item) => (
-                  <div role="row" className="home-signal-row" key={item.title}><span role="cell">{item.title}</span><span role="cell">{inline(item.body)}</span></div>
-                ))}
+              <div className="home-score-grid">
+                <figure className="home-score-figure">
+                  <figcaption>How the 0–100 score bands read</figcaption>
+                  <ol className="home-score-bands">
+                    <li data-band="low"><span>0–24</span> Fewer formulaic patterns</li>
+                    <li data-band="mixed"><span>25–49</span> Mixed writing patterns</li>
+                    <li data-band="high"><span>50–74</span> Several formulaic patterns</li>
+                    <li data-band="very-high"><span>75–100</span> Many formulaic patterns</li>
+                  </ol>
+                  <div className="home-cue-weights" aria-label="Score weights: transitions 30, repeated openings 25, even rhythm 25, word reuse 20">
+                    <span style={{ flexGrow: 30 }}>Transitions 30</span>
+                    <span style={{ flexGrow: 25 }}>Openings 25</span>
+                    <span style={{ flexGrow: 25 }}>Rhythm 25</span>
+                    <span style={{ flexGrow: 20 }}>Reuse 20</span>
+                  </div>
+                </figure>
+                {section.items?.length ? (
+                  <div className="home-signal-table ss-scroll">
+                    <table>
+                      <thead><tr><th scope="col">Signal checked locally</th><th scope="col">What the report gives back</th></tr></thead>
+                      <tbody>
+                        {section.items.map((item) => (
+                          <tr key={item.title}><th scope="row">{item.title}</th><td>{inline(item.body)}</td></tr>
+                        ))}
+                      </tbody>
+                    </table>
+                  </div>
+                ) : null}
               </div>
             ) : null}
-            {section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
+            {section.id !== "limitations-and-privacy" && section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
             {section.steps?.length ? (
               <ol className="home-step-flow">
                 {section.steps.map((item, stepIndex) => (
