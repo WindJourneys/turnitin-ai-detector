@@ -16,13 +16,15 @@ async function ensureDatabase(env) {
     CREATE TABLE IF NOT EXISTS shipsite_sessions (token TEXT PRIMARY KEY, user_key TEXT NOT NULL REFERENCES shipsite_users(user_key), created_at TEXT NOT NULL, expires_at TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS idx_shipsite_sessions_user ON shipsite_sessions(user_key);
     CREATE TABLE IF NOT EXISTS shipsite_contact_messages (id TEXT PRIMARY KEY, path TEXT, payload TEXT NOT NULL, created_at TEXT NOT NULL);
-    CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '', created_at TEXT NOT NULL);
+    CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT NOT NULL, sid TEXT NOT NULL DEFAULT '', occurred_at TEXT, created_at TEXT NOT NULL);
     CREATE INDEX IF NOT EXISTS idx_shipsite_events_created_at ON shipsite_events(created_at);
     CREATE INDEX IF NOT EXISTS idx_shipsite_events_name_created ON shipsite_events(name, created_at);
     CREATE TABLE IF NOT EXISTS scans (id TEXT PRIMARY KEY, user_key TEXT REFERENCES shipsite_users(user_key), title TEXT, words INTEGER NOT NULL, score INTEGER NOT NULL, created_at TEXT NOT NULL, client_request_id TEXT);
     CREATE INDEX IF NOT EXISTS idx_scans_user_created ON scans(user_key, created_at);
     CREATE TABLE IF NOT EXISTS shipsite_rate_limits (key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL DEFAULT 0);
   `);
+  try { await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN occurred_at TEXT").run(); } catch { /* column already exists */ }
+  await env.DB.prepare("UPDATE shipsite_events SET occurred_at = created_at WHERE occurred_at IS NULL").run();
   databaseReady = true;
 }
 
@@ -195,7 +197,7 @@ async function eventRoute(request, env) {
     }
   }
   const now = new Date().toISOString();
-  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, created_at) VALUES (?, ?, ?, ?, ?, ?)").bind(randomId("evt_"), name, String(path).slice(0, 300), JSON.stringify(clean), typeof sid === "string" && sid ? sid.slice(0, 120) : "", now).run();
+  await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, sid, occurred_at, created_at) VALUES (?, ?, ?, ?, ?, ?, ?)").bind(randomId("evt_"), name, String(path).slice(0, 300), JSON.stringify(clean), typeof sid === "string" && sid ? sid.slice(0, 120) : "", now, now).run();
   return json({ ok: true }, 202);
 }
 

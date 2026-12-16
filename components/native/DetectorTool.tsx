@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import { analyzeDraft, countDraftWords, MAX_WORDS, MIN_WORDS, reportFor, type DraftAnalysis } from "../../lib/draft-analysis";
 import { uiStringsFor } from "../../lib/ui-strings";
+import { track } from "../../lib/shipsite-events";
 type RunState = "idle" | "working" | "success" | "error";
 
 // Public-domain sample: O. Henry, The Gift of the Magi (1905), Project Gutenberg #7256.
@@ -50,6 +51,7 @@ export default function DetectorTool({ language = "en" }: { language?: string })
   }
   function downloadReport() {
     if (!result) return;
+    track("export", { format: "txt", sentences: result.sentenceCount });
     const blob = new Blob([reportFor(text, result)], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a"); anchor.href = url; anchor.download = "draft-revision-report.txt";

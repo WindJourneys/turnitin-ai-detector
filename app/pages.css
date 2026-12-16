@@ -110,15 +110,15 @@ main .ss-section.refund-when-we-refund { background: #e8eee8; }
 .cookie-section .ss-container { align-items: start; }
 .cookie-table { margin: 0; }
 .cookie-table table,
-.pricing-comparison table { min-width: 680px; border-collapse: collapse; background: var(--surface); }
+.pricing-page #comparison table { min-width: 680px; border-collapse: collapse; background: var(--surface); }
 .cookie-table th,
 .cookie-table td,
-.pricing-comparison th,
-.pricing-comparison td { padding: 16px 18px; text-align: left; vertical-align: top; }
+.pricing-page #comparison th,
+.pricing-page #comparison td { padding: 16px 18px; text-align: left; vertical-align: top; }
 .cookie-table thead,
-.pricing-comparison thead { background: var(--ink); color: #fff; }
+.pricing-page #comparison thead { background: var(--ink); color: #fff; }
 .cookie-table tbody tr:nth-child(even),
-.pricing-comparison tbody tr:nth-child(even) { background: #edf3ee; }
+.pricing-page #comparison tbody tr:nth-child(even) { background: #edf3ee; }
 .cookie-table code { overflow-wrap: anywhere; }
 .cookie-section ul { max-width: 72ch; }
 .cookie-section li + li { margin-top: 10px; }
@@ -228,4 +228,74 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
   .contact-grid { gap: 20px; }
   .ss-plan { padding: 22px; }
   .ss-closing > .ss-container { padding: 0; }
+}
+
+/* Honeypot stays out of the tab order, the accessibility tree and the visual layout. */
+.contact-trap { display: none; }
+
+/* Keep prose within a comfortable 45–90 character measure. */
+.reading-copy,
+.ss-section[data-reading] .ss-reading {
+  max-width: 80ch;
+}
+
+/* Widen row-header labels like "Saved result summaries" on narrow screens so words don't split. */
+@media (max-width: 520px) {
+  .ss-scroll > table th[scope="row"] {
+  min-inline-size: 150px;
+}
+.page-updated {
+  margin: 0 auto;
+  padding: 18px var(--page-x);
+  max-width: var(--content-max, 1232px);
+  color: var(--muted);
+  font-size: 14px;
+}
+.home-signal-map {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--surface);
+}
+.home-signal-row {
+  display: grid;
+  grid-template-columns: minmax(160px, 0.7fr) 1.5fr;
+  gap: 20px;
+  padding: 14px 18px;
+  border-top: 1px solid var(--line);
+}
+.home-signal-row:first-child { border-top: 0; }
+.home-signal-head {
+  background: var(--ink);
+  color: #fff;
+  font-weight: 700;
+}
+.home-signal-row > span:first-child:not(.home-signal-head > span) { font-weight: 600; }
+.home-step-flow {
+  display: grid;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.home-step-flow li {
+  display: grid;
+  grid-template-columns: 32px 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.home-step-number {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: var(--highlight);
+  color: var(--ink);
+  font-weight: 700;
+}
+.home-step-flow p { margin: 4px 0 0; }
+  dl.analysis-stats > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
 }

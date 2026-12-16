@@ -8,10 +8,13 @@ function body(section: { title: string; body: string }, lang: string) {
   return <div className="reading-copy"><p>{inline(section.body)}</p></div>;
 }
 
-export function HomePage({ content, config }: NativeRouteProps) {
+export function HomePage({ route, content, config }: NativeRouteProps) {
   const lang = config.language;
   const ui = uiStringsFor(lang);
   const [how, ...rest] = content.sections;
+  const lastUpdated = route.lastModified
+    ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString(lang === "en" ? "en-US" : lang, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+    : "";
   return (
     <>
       <SiteHeader config={config} currentPath="/" />
@@ -27,13 +30,28 @@ export function HomePage({ content, config }: NativeRouteProps) {
           {how.items?.length ? <Points items={how.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
         </Section>
         {rest.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} band={section.id === "limits"} className={`home-${section.id}`}>
+          <Section key={section.id} id={section.id} title={section.title} band={section.id === "limitations-and-privacy"} className={`home-${section.id}`}>
             {body(section, lang)}
+            {section.id === "limitations-and-privacy" ? (
+              <div className="home-signal-map ss-scroll" role="table" aria-label="What the score reads and how to use it">
+                <div role="row" className="home-signal-row home-signal-head"><span role="columnheader">Signal checked locally</span><span role="columnheader">What the report gives back</span></div>
+                {section.items?.map((item) => (
+                  <div role="row" className="home-signal-row" key={item.title}><span role="cell">{item.title}</span><span role="cell">{inline(item.body)}</span></div>
+                ))}
+              </div>
+            ) : null}
             {section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
-            {section.steps?.length ? <Points ordered items={section.steps.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
+            {section.steps?.length ? (
+              <ol className="home-step-flow">
+                {section.steps.map((item, stepIndex) => (
+                  <li key={item.title}><span className="home-step-number" aria-hidden="true">{stepIndex + 1}</span><div><strong>{item.title}</strong><p>{inline(item.body)}</p></div></li>
+                ))}
+              </ol>
+            ) : null}
             {section.id === "what-you-get" ? <div className="report-example"><div className="report-example-head"><span>{ui.sentence} 12</span><strong>{ui.exampleFlagged}</strong></div><mark>{ui.exampleQuote}</mark><p>{ui.exampleReason}</p></div> : null}
           </Section>
         ))}
+        {lastUpdated ? <p className="page-updated"><time dateTime={route.lastModified}>Last updated: {lastUpdated}</time></p> : null}
         {content.faq?.length ? <Section id="faq" title="Questions before you check a draft"><Faq items={content.faq} /></Section> : null}
         <Closing title={ui.homeClosingTitle} line={ui.homeClosingLine} action={<a className="ss-primary" href="#tool">{ui.homeClosingAction}</a>} />
       </main>

@@ -5,7 +5,7 @@ import { Faq, Section } from "@/components/Layout";
 import content from "@/content/methodology.json";
 import config from "@/lib/site-config.json";
 import type { SiteConfig } from "@/lib/site-config";
-import { CopySection, PageIntro } from "./ContentBits";
+import { CopySection, PageIntro, richInline } from "./ContentBits";
 
 export function MethodologyPage() {
   const faqSection = content.sections.find((section) => section.id === "faq")!;
@@ -18,7 +18,7 @@ export function MethodologyPage() {
       {guideSections.map((section, index) => (
         <CopySection key={section.id} section={section} band={index % 2 === 1} />
       ))}
-      <Section id={faqSection.id} title={faqSection.title} lead={faqSection.body}>
+      <Section id={faqSection.id} title={faqSection.title} lead={<>{richInline(faqSection.body)}</>}>
         <Faq items={content.faq} />
       </Section>
     </main>

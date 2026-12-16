@@ -11,7 +11,9 @@ export function PrivacyPage({ content, config }: NativeRouteProps) {
       <SiteHeader config={config} currentPath="/privacy/" />
       <main id="main-content" className="legal-page privacy-page">
         <PageIntro title={content.h1} text={content.heroText} action={action} className="privacy-intro" />
-        <div className="policy-date ss-container"><span>{ui.policyEffective}</span> <time dateTime="2025-01-01">January 1, 2025</time></div>
+        <section className="policy-date ss-lines" aria-label={ui.policyEffective}>
+          <div className="ss-container"><span>{ui.policyEffective}</span> <time dateTime="2025-01-01">January 1, 2025</time></div>
+        </section>
         {content.sections.map((section, index) => (
           <CopySection
             key={section.id}

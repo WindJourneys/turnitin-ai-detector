@@ -1,5 +1,37 @@
+import { Fragment, type ReactNode } from "react";
 import { Closing, Points, Section, inline } from "@/components/Layout";
 import type { PageSection } from "@/lib/content";
+
+/** Renders frozen inline **bold** and *emphasis* copy without leaking raw asterisks. */
+export function richInline(value: string): ReactNode[] {
+  const linked = inline(value);
+  const parts = Array.isArray(linked) ? linked : [linked];
+  return parts.flatMap((part, partIndex) => {
+    if (typeof part !== "string") return [part];
+    const nodes: ReactNode[] = [];
+    const boldPattern = /\*\*([^*]+)\*\*/g;
+    let cursor = 0;
+    let match: RegExpExecArray | null;
+    const pushEmphasis = (chunk: string, key: string) => {
+      const pieces = chunk.split(/(\*[^*\n]+\*)/g);
+      pieces.forEach((piece, pieceIndex) => {
+        if (!piece) return;
+        if (piece.length > 2 && piece.startsWith("*") && piece.endsWith("*")) {
+          nodes.push(<em key={`${key}-e${pieceIndex}`}>{piece.slice(1, -1)}</em>);
+        } else {
+          nodes.push(<Fragment key={`${key}-t${pieceIndex}`}>{piece}</Fragment>);
+        }
+      });
+    };
+    while ((match = boldPattern.exec(part))) {
+      if (match.index > cursor) pushEmphasis(part.slice(cursor, match.index), `p${partIndex}-${cursor}`);
+      nodes.push(<strong key={`b${partIndex}-${match.index}`}>{match[1]}</strong>);
+      cursor = match.index + match[0].length;
+    }
+    if (cursor < part.length) pushEmphasis(part.slice(cursor), `p${partIndex}-${cursor}`);
+    return nodes;
+  });
+}
 
 export function PageIntro({ title, text, action, className = "" }: {
   title: string;
@@ -29,13 +61,13 @@ export function CopySection({ section, band = false, className = "", aside, chil
 }) {
   return (
     <Section id={section.id} title={section.title} band={band} className={className} aside={aside}>
-      <p>{inline(section.body)}</p>
+      <p>{richInline(section.body)}</p>
       {children}
       {section.items?.length ? (
-        <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} />
+        <Points items={section.items.map((item) => ({ title: item.title, text: richInline(item.body) }))} />
       ) : null}
       {section.steps?.length ? (
-        <Points ordered items={section.steps.map((item) => ({ title: item.title, text: inline(item.body) }))} />
+        <Points ordered items={section.steps.map((item) => ({ title: item.title, text: richInline(item.body) }))} />
       ) : null}
     </Section>
   );
