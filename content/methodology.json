@@ -35,7 +35,7 @@
     {
       "id": "limits",
       "title": "False flags and missed cues",
-      "body": "A false positive can occur when structured academic prose or a non-native English writer naturally relies on formal transitions, consistent paragraph structure and repeated technical terms. A false negative can occur when AI-generated text has been edited, or simply has more varied sentences and vocabulary. Vocabulary and rhythm can also vary by discipline, so the same formulaic habit does not carry the same meaning in every draft.",
+      "body": "A false positive can occur when structured academic prose or a non-native English writer naturally relies on formal transitions, consistent paragraph structure and repeated technical terms. A false negative can occur when AI-generated text has been edited, or simply has more varied sentences and vocabulary. Vocabulary and rhythm can also vary by discipline, so the same formulaic habit does not carry the same meaning in every draft. If you wrote your draft yourself, our guide to [Turnitin AI false positives](/turnitin-false-positives/) shows how to check and revise flagged sentences before you submit.",
       "items": [
         {
           "title": "Treat highlights as revision prompts",
@@ -46,7 +46,7 @@
     {
       "id": "privacy-workflow",
       "title": "How the private browser check works",
-      "body": "Paste an English draft into the homepage checker. The analysis runs in your browser tab: your text is not uploaded, and no account is required. Your score, highlights and explanations appear from the local analysis. If you want a copy, the optional TXT report is also generated locally. For longer documents, file imports and downloadable PDF reports, see [pricing](/pricing/).",
+      "body": "Paste a 20–2,500-word English draft into the homepage checker. The analysis runs in your browser tab: your text is not uploaded, and no account is required. Your score, highlights and explanations appear from the local analysis. If you want a copy, the optional TXT report is also generated locally. For longer documents, file imports and downloadable PDF reports, see [pricing](/pricing/).",
       "items": [
         {
           "title": "A practical pass through a result",

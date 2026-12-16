@@ -1,0 +1,134 @@
+{
+  "title": "Turnitin False Positives: Pre-Check and Revise Your Essay",
+  "description": "Learn what an AI false positive means, privately pre-check your essay in the browser, revise flagged sentences, and respond if your draft is marked.",
+  "h1": "Turnitin AI False Positives: Check and Revise Your Draft",
+  "heroText": "An AI false positive is human writing that receives an AI-like flag. You can pre-check an English draft with an independent browser estimate, review the reasons for any highlights and revise weak passages before submission. This estimate cannot reproduce, predict or guarantee an official Turnitin result.",
+  "ctas": [
+    {
+      "label": "Check your draft free",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "precheck-steps",
+      "title": "Pre-check your draft step by step",
+      "body": "Work through the draft in passes. The aim is to find phrasing that could confuse a reviewer or make your meaning harder to follow, not to obtain a particular score.",
+      "items": [
+        {
+          "title": "1. Paste the draft",
+          "body": "Open the free checker on the homepage and paste the English essay you plan to submit. Keep your original draft open so you can compare any edits."
+        },
+        {
+          "title": "2. Review the overall result",
+          "body": "Look at the 0–100 pattern-based score as a summary of formulaic style, then move directly to the passages behind it."
+        },
+        {
+          "title": "3. Inspect each sentence highlight",
+          "body": "Read the highlighted sentence beside its explanation. A cue might concern a stock transition, repeated opening or even rhythm. Ask whether the sentence is genuinely clear, specific and natural for your argument."
+        },
+        {
+          "title": "4. Revise for the reader",
+          "body": "Improve unclear wording, replace needless connectors and add precise detail from your own research where appropriate. Do not use automatic paraphrasing or distort accurate terminology merely to evade detection."
+        },
+        {
+          "title": "5. Rescan and keep the report",
+          "body": "Run the check again after substantive edits if you want to inspect the revised cues. You can also download the plain-text report for your records."
+        }
+      ]
+    },
+    {
+      "id": "why-human-writing",
+      "title": "Why human writing can receive a flag",
+      "body": "Formulaic-style checks look for patterns associated with mechanically polished prose. Human writers can produce the same patterns through careful planning, disciplinary conventions or English-language practice. These are review cues, not proof of AI authorship. For the bounded rules behind the highlights, read the [AI detector methodology](/methodology/).",
+      "items": [
+        {
+          "title": "Formulaic transitions",
+          "body": "Repeated connectors such as “It is important to note” or “In conclusion” can make a paragraph sound templated even when the underlying argument is your own."
+        },
+        {
+          "title": "Uniform sentence length",
+          "body": "A sequence of sentences built to the same length and structure can sound monotonous, particularly when every sentence begins with a formal subject."
+        },
+        {
+          "title": "Limited variation in rhythm",
+          "body": "Prose with almost no changes in phrasing, pacing or sentence structure can appear regular rather than individually voiced. Variation should support readability, not become an artificial target."
+        },
+        {
+          "title": "Disciplined ESL or STEM expression",
+          "body": "Non-native writers may deliberately favour formal transitions and controlled sentences, while STEM writers may repeat technical terms and structured methods language for precision. Neither habit establishes how the text was written."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: revise without changing the argument",
+      "body": "The following illustrative example uses a structured, human-written paragraph about an enzyme experiment.",
+      "items": [
+        {
+          "title": "Before: local-rule cues",
+          "body": "“Firstly, it is important to note that enzymes accelerate reactions. The experiment demonstrates that temperature affects activity. The results indicate that activity increased at first. In conclusion, the findings suggest that conditions influence enzyme function.” The cues are the stock phrases “Firstly, it is important to note” and “In conclusion,” repeated subject openings, and four sentences with closely matched length and rhythm."
+        },
+        {
+          "title": "After: a reader-focused revision",
+          "body": "“Enzymes accelerate reactions, and temperature affected their activity in this experiment. Activity rose at first, with the results showing that conditions influenced enzyme function.”"
+        },
+        {
+          "title": "What changed and what stayed human-authored",
+          "body": "The revision removes the stock transitions, combines two closely related ideas and varies the openings and sentence rhythm. It introduces no new evidence and does not change the experiment, observation or interpretation. Both versions express the student’s original human-authored account; the edit simply makes that account more direct."
+        }
+      ]
+    },
+    {
+      "id": "after-official-flag",
+      "title": "What to do after an official flag",
+      "body": "Treat an official result as a prompt to document and explain your work, not as something you should answer with panic or a rewrite. Follow this process:",
+      "items": [
+        {
+          "title": "Preserve your drafting history",
+          "body": "Keep earlier drafts, saved versions and revision history. Avoid deleting files or replacing your work with an automatically rewritten version."
+        },
+        {
+          "title": "Keep your research trail",
+          "body": "Retain research notes, source materials, citations and any other records showing how you developed the claims."
+        },
+        {
+          "title": "Check the school’s policy",
+          "body": "Read the academic-integrity and permitted-assistance rules for your school and course, including the required process for responding to a concern."
+        },
+        {
+          "title": "Speak calmly with your instructor",
+          "body": "Address the specific passage or concern, present relevant evidence and explain your authorship process honestly: how you researched, drafted and revised the work. If you need help, ask what information the instructor requires and how to provide it."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Further false-positive questions",
+      "body": "Ready for another pass? [Return to the free detection and pre-check tool](/#tool)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How is an AI false positive different from a similarity report?",
+      "answer": "An AI false positive concerns a mistaken authorship-style flag on human writing. A similarity report identifies passages that match other sources; a match may be a properly cited quotation or an uncited overlap. Neither a style flag nor a source match by itself proves AI authorship."
+    },
+    {
+      "question": "What are the limits of the 0–100 score?",
+      "answer": "The score measures only this checker’s disclosed formulaic-writing patterns. It is not a probability of AI authorship, a misconduct finding or a passing grade. Do not treat any particular score as a requirement for submission."
+    },
+    {
+      "question": "Is the local pre-check private?",
+      "answer": "The analysis runs in your browser tab, so your pasted text is not uploaded and no account is required. The optional TXT report is also generated locally."
+    },
+    {
+      "question": "When should I rescan?",
+      "answer": "Rescan after substantive edits or near the end of your revision process. There is no need to keep rescanning when the draft is already clear, accurate and natural to you."
+    },
+    {
+      "question": "How should I use the downloaded report?",
+      "answer": "Use it to review highlighted passages, revisit your revision decisions or discuss wording with a tutor. It summarises local cues; it is not an authorship certificate or proof for an academic-integrity dispute."
+    }
+  ]
+}

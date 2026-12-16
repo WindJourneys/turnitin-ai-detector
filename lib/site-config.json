@@ -218,6 +218,17 @@
       "navLabel": "Methodology",
       "lastModified": "2026-12-15",
       "canonical": "/methodology/"
+    },
+    {
+      "path": "/turnitin-false-positives/",
+      "contentKey": "turnitin-false-positives",
+      "role": "guide",
+      "title": "Turnitin False Positives: Pre-Check and Revise Your Essay",
+      "description": "Learn what an AI false positive means, privately pre-check your essay in the browser, revise flagged sentences, and respond if your draft is marked.",
+      "index": true,
+      "navLabel": "False Positives",
+      "lastModified": "2026-12-16",
+      "canonical": "/turnitin-false-positives/"
     }
   ],
   "nav": [
@@ -890,6 +901,10 @@
         {
           "label": "Methodology",
           "href": "/methodology/"
+        },
+        {
+          "label": "False Positives",
+          "href": "/turnitin-false-positives/"
         },
         {
           "label": "Contact",
