@@ -223,7 +223,7 @@
       "path": "/turnitin-false-positives/",
       "contentKey": "turnitin-false-positives",
       "role": "guide",
-      "title": "Turnitin False Positives: Pre-Check and Revise Your Essay",
+      "title": "Turnitin False Positive AI Check: Pre-Check and Revise Your Essay",
       "description": "Learn what an AI false positive means, privately pre-check your essay in the browser, revise flagged sentences, and respond if your draft is marked.",
       "index": true,
       "navLabel": "False Positives",

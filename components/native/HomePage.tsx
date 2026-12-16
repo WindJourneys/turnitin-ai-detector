@@ -40,7 +40,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                 ))}
               </div>
             ) : null}
-            {section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
+            {section.id === "limitations-and-privacy" ? (
+              <figure className="home-editorial-figure">
+                <img src="/images/local-check-editorial.png" alt="Local draft pre-check: text stays in the browser tab while sentence cues are scored and a TXT report is exported." width={640} height={760} loading="lazy" />
+                <figcaption>Your draft stays in this tab from paste to TXT export.</figcaption>
+              </figure>
+            ) : null}
+            {section.id !== "limitations-and-privacy" && section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
             {section.steps?.length ? (
               <ol className="home-step-flow">
                 {section.steps.map((item, stepIndex) => (

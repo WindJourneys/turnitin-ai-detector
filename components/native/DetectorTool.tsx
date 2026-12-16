@@ -49,9 +49,10 @@ export default function DetectorTool({ language = "en" }: { language?: string })
       setError(code === "too_long" ? s.tooLong : code === "too_short" ? s.tooShort : s.analysisFailed); setState("error");
     }
   }
-  function downloadReport() {
+  async function downloadReport() {
     if (!result) return;
     track("export", { format: "txt", sentences: result.sentenceCount });
+    await new Promise((resolve) => setTimeout(resolve, 300));
     const blob = new Blob([reportFor(text, result)], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const anchor = document.createElement("a"); anchor.href = url; anchor.download = "draft-revision-report.txt";

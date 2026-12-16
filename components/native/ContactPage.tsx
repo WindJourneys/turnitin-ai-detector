@@ -5,14 +5,20 @@ import { Section, Points } from "@/components/Layout";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-export function ContactPage({ content, config }: NativeRouteProps) {
+export function ContactPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const action = content.ctas?.[0];
+  const lastUpdated = route.lastModified
+    ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString(config.language === "en" ? "en-US" : config.language, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+    : "";
   return (
     <>
       <SiteHeader config={config} currentPath="/contact/" />
       <main id="main-content" className="contact-page">
         <PageIntro title={content.h1} text={content.heroText} className="contact-intro" />
+        {route.lastModified ? (
+          <p className="page-updated">Last updated: <time dateTime={route.lastModified}>{lastUpdated}</time></p>
+        ) : null}
         <section className="contact-workspace ss-lines" aria-labelledby="contact-form-title">
           <div className="ss-container contact-grid">
             <div className="contact-form-wrap">

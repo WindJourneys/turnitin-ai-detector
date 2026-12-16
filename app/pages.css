@@ -256,6 +256,23 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
   border-radius: 12px;
   background: var(--surface);
 }
+.home-editorial-figure {
+  margin: 24px auto 0;
+  max-width: 420px;
+  text-align: center;
+}
+.home-editorial-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.home-editorial-figure figcaption {
+  margin-top: 8px;
+  color: var(--muted);
+  font-size: 14px;
+}
 .home-signal-row {
   display: grid;
   grid-template-columns: minmax(160px, 0.7fr) 1.5fr;

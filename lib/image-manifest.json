@@ -1,1 +1,18 @@
-{}
+{
+  "/images/local-check-editorial.png": {
+    "width": 640,
+    "height": 760,
+    "variants": [
+      {
+        "src": "/images/derived/local-check-editorial.w480.avif",
+        "width": 480,
+        "format": "avif"
+      },
+      {
+        "src": "/images/derived/local-check-editorial.w480.webp",
+        "width": 480,
+        "format": "webp"
+      }
+    ]
+  }
+}

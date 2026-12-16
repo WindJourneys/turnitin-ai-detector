@@ -83,6 +83,7 @@
     "name": "Contact Turnitin AI Detector",
     "description": "Questions about a score, a paid plan, billing, or your data? Send a message to Turnitin AI Detector and see what to include so we can help.",
     "url": "https://site.example/contact/",
+    "dateModified": "2026-12-12",
     "isPartOf": {
       "@type": "WebSite",
       "name": "Turnitin AI Detector",
