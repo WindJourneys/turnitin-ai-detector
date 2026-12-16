@@ -46,7 +46,7 @@
     {
       "id": "privacy-workflow",
       "title": "How the private browser check works",
-      "body": "Paste a 20–2,500-word English draft into the homepage checker. The analysis runs in your browser tab: your text is not uploaded, and no account is required. Your score, highlights and explanations appear from the local analysis. If you want a copy, the optional TXT report is also generated locally. For longer documents, file imports and downloadable PDF reports, see [pricing](/pricing/).",
+      "body": "Paste an English draft into the homepage checker. The analysis runs in your browser tab: your text is not uploaded, and no account is required. Your score, highlights and explanations appear from the local analysis. If you want a copy, the optional TXT report is also generated locally. For longer documents, file imports and downloadable PDF reports, see [pricing](/pricing/).",
       "items": [
         {
           "title": "A practical pass through a result",
