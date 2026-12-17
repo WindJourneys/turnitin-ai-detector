@@ -1,4 +1,4 @@
-import { Faq, Section, Points, Closing, inline } from "../Layout";
+import { Faq, Section, Points, Closing, cardColumns, inline } from "../Layout";
 import { SiteFooter, SiteHeader } from "../site/SiteChrome";
 import DetectorTool from "./DetectorTool";
 import { uiStringsFor } from "../../lib/ui-strings";
@@ -54,11 +54,13 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
             ) : null}
             {section.id !== "limitations-and-privacy" && section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
             {section.steps?.length ? (
-              <ol className="home-step-flow">
-                {section.steps.map((item, stepIndex) => (
-                  <li key={item.title}><span className="home-step-number" aria-hidden="true">{stepIndex + 1}</span><div><strong>{item.title}</strong><p>{inline(item.body)}</p></div></li>
-                ))}
-              </ol>
+              <div className="ss-set">
+                <ol className="home-step-flow ss-cards" data-columns={String(cardColumns(section.steps.length))} data-odd={section.steps.length % 2 === 1 ? "" : undefined} data-lone={section.steps.length > 1 && section.steps.length % cardColumns(section.steps.length) === 1 ? "" : undefined}>
+                  {section.steps.map((item, stepIndex) => (
+                    <li key={item.title}><span className="home-step-number" aria-hidden="true">{stepIndex + 1}</span><strong>{item.title}</strong><p>{inline(item.body)}</p></li>
+                  ))}
+                </ol>
+              </div>
             ) : null}
             {section.id === "what-you-get" ? <div className="report-example"><div className="report-example-head"><span>{ui.sentence} 12</span><strong>{ui.exampleFlagged}</strong></div><mark>{ui.exampleQuote}</mark><p>{ui.exampleReason}</p></div> : null}
           </Section>
