@@ -233,6 +233,16 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
 /* Honeypot stays out of the tab order, the accessibility tree and the visual layout. */
 .contact-trap { display: none; }
 
+/* Guide prose: quoted passages and reference lists keep the same measure and spacing. */
+.methodology-page .ss-flow > blockquote {
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid var(--accent);
+  color: var(--ink-soft);
+}
+.methodology-page .ss-flow > blockquote p { font-size: 17px; line-height: 1.55; }
+.methodology-page .ss-flow > ul { padding-left: 22px; }
+.methodology-page .ss-flow > ul li { line-height: 1.65; }
+
 /* Keep prose within a comfortable 45–90 character measure. */
 .reading-copy,
 .ss-section[data-reading] .ss-reading {

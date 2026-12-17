@@ -229,6 +229,17 @@
       "navLabel": "False Positives",
       "lastModified": "2026-12-16",
       "canonical": "/turnitin-false-positives/"
+    },
+    {
+      "path": "/how-ai-detectors-work/",
+      "contentKey": "how-ai-detectors-work",
+      "role": "guide",
+      "title": "How Do AI Detectors Work? Perplexity & Burstiness",
+      "description": "A plain-English guide to perplexity, burstiness and AI classifiers, plus why detectors disagree and how false positives affect academic and ESL writing.",
+      "index": true,
+      "navLabel": "How AI detectors work",
+      "lastModified": "2026-12-17",
+      "canonical": "/how-ai-detectors-work/"
     }
   ],
   "nav": [
@@ -243,6 +254,10 @@
     {
       "label": "Methodology",
       "href": "/methodology/"
+    },
+    {
+      "label": "How AI detectors work",
+      "href": "/how-ai-detectors-work/"
     }
   ],
   "navGroups": [],
@@ -905,6 +920,10 @@
         {
           "label": "False Positives",
           "href": "/turnitin-false-positives/"
+        },
+        {
+          "label": "How AI detectors work",
+          "href": "/how-ai-detectors-work/"
         },
         {
           "label": "Contact",

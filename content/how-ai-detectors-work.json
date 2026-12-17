@@ -1,0 +1,69 @@
+{
+  "title": "How Do AI Detectors Work? Perplexity & Burstiness",
+  "description": "A plain-English guide to perplexity, burstiness and AI classifiers, plus why detectors disagree and how false positives affect academic and ESL writing.",
+  "h1": "How Do AI Detectors Work? A Plain-English Guide",
+  "heroText": "AI-writing detectors estimate statistical and linguistic patterns associated with machine-generated text; they do not prove who wrote a passage, and any result can be wrong. Here is what perplexity, burstiness and classifiers mean—and how to read this site's independent pre-check.",
+  "ctas": [
+    {
+      "label": "Check your draft free",
+      "href": "/#",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "perplexity",
+      "title": "Step 1: Understand perplexity, or word predictability",
+      "body": "In plain English, **perplexity describes how predictable a passage’s word choices are**. Text whose next words are easy to anticipate tends to have lower perplexity; surprising or context-specific choices tend to raise it. That is a statistical observation, not a finding about authorship.\n\nCompare these passages:\n\n> **Passage A:** “In conclusion, it is important to note that the results were consistent. The study was effective. The study was useful. The study was clear.”\n>\n> **Passage B:** “Those results were consistent enough to challenge our initial assumption, although the sample size left room for doubt. One survey answered the question directly; the interviews complicated it in ways the averages had missed.”\n\nPassage A relies on a stock transition and simple, repeatable wording. Passage B introduces a claim, a qualification and evidence whose next phrases are harder to anticipate from the surrounding sentence alone. Neither passage proves that a human or an AI wrote it; the contrast only makes the predictability cue visible."
+    },
+    {
+      "id": "burstiness",
+      "title": "Step 2: Understand burstiness, or variation in rhythm",
+      "body": "**Burstiness describes variation in sentence length and structure.** The term can also refer to uneven distributions of words or phrases, but sentence rhythm is the easiest way to see it in a draft.\n\nRead Passages A and B aloud. Passage A has three short sentences with almost the same subject–verb frame: “The study was…” Passage B moves between a longer sentence with a qualification and a second sentence whose structure changes after the semicolon. Its rhythm is therefore less uniform.\n\nPerplexity and burstiness are not two separate, definitive tests. Detectors assess these kinds of cues together within their own models and feature sets, so one predictable phrase or a run of similar sentences cannot establish AI authorship."
+    },
+    {
+      "id": "classifiers",
+      "title": "Step 3: See how a classifier combines signals",
+      "body": "A **supervised classifier** is trained on passages labeled human or AI. It learns associations between features of those examples and their labels, then assigns a new passage to a category or produces a related score.\n\nAlongside measures such as perplexity and burstiness, general **stylometric cues** can include stock transitions, repeated sentence openings and uniform sentence rhythm. Vocabulary choices, punctuation habits and other linguistic features may also be considered. Different tools choose and weight these signals differently. This guide explains those general techniques; it does not reproduce Turnitin’s proprietary model, thresholds or official score."
+    },
+    {
+      "id": "plagiarism",
+      "title": "AI detection is not plagiarism checking",
+      "body": "**Plagiarism checking looks for matching sources:** passages or phrases that resemble material in a comparison database. **AI detection estimates writing-style patterns** without necessarily identifying a source.\n\nThe reports answer different questions. Similar wording can have an ordinary explanation, such as a quotation or shared terminology, while formulaic prose can occur in original work. Neither kind of report alone establishes misconduct."
+    },
+    {
+      "id": "disagreement",
+      "title": "Why detectors disagree and produce false positives",
+      "body": "Commercial detectors can disagree because their **models, training data, signals and thresholds differ**. A passage near one tool’s decision boundary may sit on the other side of another tool’s boundary. The score is also shaped by what each provider chose to measure and how it configured the result.\n\nFalse positives can arise in ordinary academic writing:\n\n- **Structured academic writing** often uses formal transitions, explicit signposting and consistent paragraph structure.\n- **Formulaic STEM phrasing** may repeat precise terms, methods or reporting language because accuracy matters.\n- **Non-native English writing** can draw on taught sentence frames and conventional transitions. Liang and colleagues found bias against non-native English writers in their study of seven widely used GPT detectors, published in [*Patterns*](https://doi.org/10.1016/j.patter.2023.100779).\n\nA flag should therefore prompt review, not an accusation. If you wrote the draft yourself, follow the step-by-step pre-submission revision workflow in the [Turnitin false-positives guide](/turnitin-false-positives/)."
+    },
+    {
+      "id": "local-precheck",
+      "title": "Cloud detectors versus this browser-local pre-check",
+      "body": "Cloud-based model detectors send a draft to a provider, where its trained model processes the text. Turnitin AI Detector instead offers a **disclosed browser-local formulaic-pattern pre-check**: your draft stays in your browser while local rules estimate formulaic style.\n\nThe result is an **independent estimate, not an official Turnitin result**, and it neither reproduces nor predicts an institutional report. For the exact local scoring signals and their limits, read the [methodology](/methodology/). When you are ready, paste **20–2,500 words** into [the checker](/#) and inspect its sentence-level cues."
+    },
+    {
+      "id": "sources",
+      "title": "Further reading and sources",
+      "body": "- [Turnitin: AI writing detection capabilities](https://guides.turnitin.com/hc/en-us/articles/22760127837449-AI-writing-detection-capabilities) — the provider’s explanation of its detection approach and limitations.\n- [Liang et al., “GPT detectors are biased against non-native English writers”](https://doi.org/10.1016/j.patter.2023.100779) — a peer-reviewed study in *Patterns* on detector bias and false positives.\n- [OpenAI: New AI classifier for indicating AI-written text](https://openai.com/index/new-ai-classifier-for-indicating-ai-written-text/) — an archived discussion of classifier accuracy and OpenAI’s decision to discontinue its public tool."
+    },
+    {
+      "id": "faq",
+      "title": "Short FAQ",
+      "body": "**Last updated: 12 December 2026.** Ready to inspect your own writing? [Run the free browser pre-check](/#) and treat any highlight as a prompt for your next edit."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can this guide identify which AI tool wrote a passage?",
+      "answer": "No. It explains general detection signals, not how to attribute a passage to a particular generator. Perplexity, burstiness and stylistic cues do not provide that kind of identification."
+    },
+    {
+      "question": "Can I use the browser pre-check for another language?",
+      "answer": "No. It is designed for English drafts; its phrase and rhythm rules should not be treated as reliable for other languages."
+    },
+    {
+      "question": "Will the pre-check rewrite my draft?",
+      "answer": "No. It highlights passages and provides revision cues. It does not generate replacement prose or offer an AI-bypass paraphrasing service."
+    }
+  ]
+}

@@ -14,7 +14,7 @@
     {
       "id": "signals",
       "title": "The signals behind the score",
-      "body": "The checker looks for writing habits that can make prose sound mechanically polished: stock phrasing, repeated openings and unusually even rhythm. Each signal has a fixed ceiling, and the weighted cues combine into a 0–100 result. The rules are bounded and inspectable rather than learned from a proprietary model.",
+      "body": "The checker looks for writing habits that can make prose sound mechanically polished: stock phrasing, repeated openings and unusually even rhythm. Each signal has a fixed ceiling, and the weighted cues combine into a 0–100 result. The rules are bounded and inspectable rather than learned from a proprietary model. For a plain-English explanation of the broader technology behind these scores, read [how AI detectors work](/how-ai-detectors-work/).",
       "items": [
         {
           "title": "What a typical highlight looks like",
