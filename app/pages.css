@@ -252,7 +252,12 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
 /* Widen row-header labels like "Saved result summaries" on narrow screens so words don't split. */
 @media (max-width: 520px) {
   .ss-scroll > table th[scope="row"] {
-  min-inline-size: 150px;
+    min-inline-size: 150px;
+  }
+  dl.analysis-stats > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 6px;
+  }
 }
 .page-updated {
   margin: 0 auto;
@@ -267,8 +272,8 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
   background: var(--surface);
 }
 .home-editorial-figure {
-  margin: 24px auto 0;
-  max-width: 420px;
+  margin: 18px auto 0;
+  max-width: 360px;
   text-align: center;
 }
 .home-editorial-figure img {
@@ -321,8 +326,3 @@ main .ss-section.pricing-comparison { background: #e8eee8; }
   font-weight: 700;
 }
 .home-step-flow p { margin: 4px 0 0; }
-  dl.analysis-stats > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 6px;
-  }
-}
