@@ -30,7 +30,19 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
           {how.items?.length ? <Points items={how.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
         </Section>
         {rest.map((section) => (
-          <Section key={section.id} id={section.id} title={section.title} band={section.id === "limitations-and-privacy"} className={`home-${section.id}`}>
+          <Section
+            key={section.id}
+            id={section.id}
+            title={section.title}
+            band={section.id === "limitations-and-privacy"}
+            className={`home-${section.id}`}
+            aside={section.id === "limitations-and-privacy" ? (
+              <figure className="home-editorial-figure">
+                <img src="/images/local-check-editorial.png" alt="Local draft pre-check: text stays in the browser tab while sentence cues are scored and a TXT report is exported." width={640} height={760} loading="lazy" />
+                <figcaption>Your draft stays in this tab from paste to TXT export.</figcaption>
+              </figure>
+            ) : undefined}
+          >
             {body(section, lang)}
             {section.id === "limitations-and-privacy" ? (
               <div className="home-signal-map ss-scroll" role="table" aria-label="What the score reads and how to use it">
@@ -39,12 +51,6 @@ export function HomePage({ route, content, config }: NativeRouteProps) {
                   <div role="row" className="home-signal-row" key={item.title}><span role="cell">{item.title}</span><span role="cell">{inline(item.body)}</span></div>
                 ))}
               </div>
-            ) : null}
-            {section.id === "limitations-and-privacy" ? (
-              <figure className="home-editorial-figure">
-                <img src="/images/local-check-editorial.png" alt="Local draft pre-check: text stays in the browser tab while sentence cues are scored and a TXT report is exported." width={640} height={760} loading="lazy" />
-                <figcaption>Your draft stays in this tab from paste to TXT export.</figcaption>
-              </figure>
             ) : null}
             {section.id !== "limitations-and-privacy" && section.items?.length ? <Points items={section.items.map((item) => ({ title: item.title, text: inline(item.body) }))} /> : null}
             {section.steps?.length ? (
