@@ -19,14 +19,15 @@ export function TermsPage({ content, config }: NativeRouteProps) {
               section={section}
               band={section.id === "acceptable-use"}
               className={`terms-section terms-${section.id}`}
-              aside={section.id === "score-limits" ? (
+            >
+              {section.id === "score-limits" ? (
                 <dl className="score-legend">
                   <div><dt>0–24</dt><dd>{ui.scoreFew}</dd></div>
                   <div><dt>25–59</dt><dd>{ui.scoreSeveral}</dd></div>
                   <div><dt>60–100</dt><dd>{ui.scoreMany}</dd></div>
                 </dl>
-              ) : undefined}
-            />
+              ) : null}
+            </CopySection>
           ))}
         </div>
         {action ? <PageClosing title={ui.termsClosingTitle} line={ui.termsClosingLine} action={action} /> : null}
