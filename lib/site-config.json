@@ -954,6 +954,7 @@
     }
   ],
   "footerNote": "Independent pre-submission estimates, not official Turnitin reports. Not affiliated with, sponsored by, or endorsed by Turnitin.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -962,6 +963,5 @@
       "payment_platform"
     ]
   },
-  "attribution": false,
   "googleSiteVerification": "0QRJzLOgx_pjy-w6N1dCZJmICro7Zvnj0wck1vAI7oU"
 }

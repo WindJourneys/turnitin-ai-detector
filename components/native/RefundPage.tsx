@@ -4,14 +4,20 @@ import { Points } from "@/components/Layout";
 import type { NativeRouteProps } from "@/components/native/registry";
 import { uiStringsFor } from "@/lib/ui-strings";
 
-export function RefundPage({ content, config }: NativeRouteProps) {
+export function RefundPage({ route, content, config }: NativeRouteProps) {
   const ui = uiStringsFor(config.language);
   const action = content.ctas?.[0];
+  const lastUpdated = route.lastModified
+    ? new Date(`${route.lastModified}T00:00:00Z`).toLocaleDateString(config.language === "en" ? "en-US" : config.language, { year: "numeric", month: "long", day: "numeric", timeZone: "UTC" })
+    : "";
   return (
     <>
       <SiteHeader config={config} currentPath="/refund/" />
       <main id="main-content" className="legal-page refund-page">
         <PageIntro title={content.h1} text={content.heroText} action={action} className="refund-intro" />
+        {route.lastModified ? (
+          <p className="page-updated">Last updated: <time dateTime={route.lastModified}>{lastUpdated}</time></p>
+        ) : null}
         <div className="refund-status ss-container"><strong>{ui.refundStatusTitle}</strong><p>{ui.refundStatusBody}</p></div>
         {content.sections.map((section) => (
           <CopySection
