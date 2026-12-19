@@ -41,7 +41,7 @@
     {
       "id": "why-human-writing",
       "title": "Why human writing can receive a flag",
-      "body": "Formulaic-style checks look for patterns associated with mechanically polished prose. Human writers can produce the same patterns through careful planning, disciplinary conventions or English-language practice. These are review cues, not proof of AI authorship. For the bounded rules behind the highlights, read the [AI detector methodology](/methodology/). To learn how perplexity and burstiness work in general, see our guide to [how AI detectors work](/how-ai-detectors-work/).",
+      "body": "Formulaic-style checks look for patterns associated with mechanically polished prose. Human writers can produce the same patterns through careful planning, disciplinary conventions or English-language practice. These are review cues, not proof of AI authorship. For the bounded rules behind the highlights, read the [AI detector methodology](/methodology/). To learn how perplexity and burstiness work in general, see our guide to [how AI detectors work](/how-ai-detectors-work/). Unsure which pre-check fits your workflow? Compare feedback, text handling and cost across detector types in the [free AI detector comparison](/ai-detector-comparison/).",
       "items": [
         {
           "title": "Formulaic transitions",

@@ -240,6 +240,17 @@
       "navLabel": "How AI detectors work",
       "lastModified": "2026-12-17",
       "canonical": "/how-ai-detectors-work/"
+    },
+    {
+      "path": "/ai-detector-comparison/",
+      "contentKey": "ai-detector-comparison",
+      "role": "compare",
+      "title": "Free AI Detector Comparison for Essays",
+      "description": "Compare free browser AI detectors, freemium classifiers and Turnitin for essay pre-checks, sentence feedback, text handling and revision guidance.",
+      "index": true,
+      "navLabel": "AI detector comparison",
+      "lastModified": "2026-12-19",
+      "canonical": "/ai-detector-comparison/"
     }
   ],
   "nav": [
@@ -258,6 +269,10 @@
     {
       "label": "How AI detectors work",
       "href": "/how-ai-detectors-work/"
+    },
+    {
+      "label": "AI detector comparison",
+      "href": "/ai-detector-comparison/"
     }
   ],
   "navGroups": [],
@@ -924,6 +939,10 @@
         {
           "label": "How AI detectors work",
           "href": "/how-ai-detectors-work/"
+        },
+        {
+          "label": "AI detector comparison",
+          "href": "/ai-detector-comparison/"
         },
         {
           "label": "Contact",

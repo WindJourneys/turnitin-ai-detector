@@ -121,6 +121,19 @@ main .ss-section.refund-when-we-refund { background: #e8eee8; }
 .pricing-page #comparison tbody tr:nth-child(even) { background: #edf3ee; }
 .cookie-table code { overflow-wrap: anywhere; }
 .cookie-section ul { max-width: 72ch; }
+
+/* AI detector comparison: shared reading column, scrollable comparison table and choice cards. */
+.comparison-table { width: 100%; margin: 8px 0 12px; }
+.comparison-table table { min-width: 760px; border-collapse: collapse; background: var(--surface); }
+.comparison-table th,
+.comparison-table td { padding: 16px 18px; text-align: left; vertical-align: top; line-height: 1.5; }
+.comparison-table thead { background: var(--ink); color: #fff; }
+.comparison-table tbody th { font-weight: 700; color: var(--ink); }
+.comparison-table tbody tr:nth-child(even) { background: #edf3ee; }
+.comparison-split { display: grid; gap: 32px; align-items: start; }
+@media (min-width: 900px) {
+  .comparison-split { grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr); }
+}
 .cookie-section li + li { margin-top: 10px; }
 
 .ss-closing { color: #fff; }

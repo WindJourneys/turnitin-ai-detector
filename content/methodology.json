@@ -30,7 +30,7 @@
     {
       "id": "disagreement",
       "title": "Why AI detectors disagree",
-      "body": "Commercial services such as Turnitin use proprietary trained models, large reference databases and settings controlled by institutions. This pre-check instead applies a bounded, local rule-based heuristic to formulaic style. Those are different tasks with different inputs, so their outputs need not agree. Read [Turnitin’s AI writing detection capabilities](https://guides.turnitin.com/hc/en-us/articles/22760127837449-AI-writing-detection-capabilities) and its [AI writing detection overview](https://www.turnitin.com/products/features/ai-writing-detection/) for the service’s own description. This independent score neither reproduces nor predicts an official Turnitin result."
+      "body": "Commercial services such as Turnitin use proprietary trained models, large reference databases and settings controlled by institutions. This pre-check instead applies a bounded, local rule-based heuristic to formulaic style. Those are different tasks with different inputs, so their outputs need not agree. Read [Turnitin’s AI writing detection capabilities](https://guides.turnitin.com/hc/en-us/articles/22760127837449-AI-writing-detection-capabilities) and its [AI writing detection overview](https://www.turnitin.com/products/features/ai-writing-detection/) for the service’s own description. This independent score neither reproduces nor predicts an official Turnitin result. To weigh local feedback, freemium classifiers and institutional reports side by side, see our [free AI detector comparison](/ai-detector-comparison/)."
     },
     {
       "id": "limits",

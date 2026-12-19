@@ -1,0 +1,82 @@
+{
+  "title": "Free AI Detector Comparison for Essays",
+  "description": "Compare free browser AI detectors, freemium classifiers and Turnitin for essay pre-checks, sentence feedback, text handling and revision guidance.",
+  "h1": "Free AI detector comparison for essay pre-checks",
+  "heroText": "Compare detector types by the feedback writers receive—an overall estimate, sentence-level revision reasons, or an institutional report—not by an unverified accuracy ranking. For a private draft check with explanations you can act on, start with this site’s local browser checker.",
+  "ctas": [
+    {
+      "label": "Check your draft free",
+      "href": "/#tool",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "comparison",
+      "title": "Compare the feedback before the score",
+      "body": "The deciding question is what each option helps you do next. The table separates private drafting feedback from provider-specific classification and institutional review.\n\n| Dimension | Local browser pre-check: this site | Freemium classifiers | Official Turnitin check |\n|---|---|---|---|\n| **Access** | Paste a draft on the homepage without signing in. | Web-based access with service-specific accounts and plan conditions. | Provided through a school or educator-led workflow; not a student self-serve pre-check. |\n| **Output** | A **0–100 formulaic-pattern estimate**, sentence highlights and explanations. | Varies by provider, often with an overall result and highlighted passages. | An official report produced within the institution’s settings and review process. |\n| **Revision detail** | A plain reason and revision cue beside relevant sentences. | Can range from general feedback to sentence-level cues. | Intended for institutional review rather than independent student editing guidance. |\n| **Text handling** | Analysis runs in your browser tab; pasted text is not uploaded. | Text is normally sent to the provider for analysis. | Submitted or reviewed through the school’s official workflow. |\n| **Cost model** | Free local scan, with optional Pro convenience for file imports, batch scans and downloadable PDF reports. | Free allowances and paid features vary by provider; verify current terms before uploading a draft. | Institution-managed access; no verified student self-serve price is stated here. |\n\nThe Turnitin workflow details above were checked against [Turnitin’s official product overview](https://www.turnitin.com/products/features/ai-writing-detection/) on **12 December 2026**. No named-rival price, quota or word limit is claimed."
+    },
+    {
+      "id": "writer-difference",
+      "title": "The difference is what you can do with the result",
+      "body": "This site’s independent checker is built for the moment when your next action is revising your own draft: it pairs an estimate with sentence-level highlights and plain cues you can inspect alongside the prose. Official Turnitin checks sit inside educator-led institutional workflows, so they serve a different job from a student pre-check. Choose revision guidance for editing; use your school’s process when you need the institution’s own report."
+    },
+    {
+      "id": "reproducible-sample",
+      "title": "A reproducible sample paragraph",
+      "body": "Paste the exact paragraph below into the local checker to reproduce two disclosed cues without relying on a screenshot or an invented output.\n\n> In conclusion, it is important to note that the findings were consistent. The study examines urban heat. The study shows a measurable rise in afternoon temperatures. The study finds that tree cover moderates the effect.\n\n**Current checker version:** v1 local heuristic.\n\n**Observed result:** the opening sentence receives a **stock transition phrases** highlight, with a cue to express the finding directly. The three sentences beginning “The study…” receive a **repeated openings** cue. These highlights identify formulaic patterns in the paragraph; they do not establish who wrote it."
+    },
+    {
+      "id": "privacy-independence",
+      "title": "Independent, local and outside Turnitin’s system",
+      "body": "Turnitin AI Detector is independent and is not affiliated with, endorsed by or officially connected to Turnitin. The free short-draft check runs locally on your device and does not upload your pasted text. The sample demonstrates only this site’s disclosed local heuristics; it neither reproduces nor predicts Turnitin’s proprietary score."
+    },
+    {
+      "id": "expectations",
+      "title": "Set practical expectations before you revise",
+      "body": "False positives can occur when structured academic prose, formal transitions or repeated technical phrasing look formulaic. ESL writers may use those patterns naturally, so a highlight should prompt inspection rather than an assumption about authorship. Heuristic tools can also disagree with commercial models because they measure different features and are designed for different tasks. Our guide to [Turnitin AI false positives](/turnitin-false-positives/) explains how to review flagged passages and keep useful writing that does not need changing."
+    },
+    {
+      "id": "choose",
+      "title": "Choose according to the job you need done",
+      "body": "Match the check to your next step rather than collecting scores with no decision attached.",
+      "items": [
+        {
+          "title": "Choose a local pre-check for private revision",
+          "body": "Use this site when you want to inspect your own draft, understand why passages attracted cues and revise before submission without creating an account."
+        },
+        {
+          "title": "Choose a freemium service for its specific workflow",
+          "body": "Consider a provider when its reports or document workflow match a requirement that local analysis does not meet. Read its current privacy terms, free allowance and paid options first."
+        },
+        {
+          "title": "Use your school’s official process for institutional requirements",
+          "body": "When a tutor, department or assessment requires an official check, follow that process. An independent pre-check is not a substitute for a required school submission or review."
+        }
+      ]
+    },
+    {
+      "id": "faq",
+      "title": "Four questions before you run a check",
+      "body": "**Ready to inspect your own draft? [Run the free homepage checker](/#tool).**\n\nFor deeper reading, see the [checker methodology](/methodology/) and [how AI detectors work](/how-ai-detectors-work/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can a clean result prove that a draft was not AI-assisted?",
+      "answer": "No. A clean result means the local checker did not detect enough of its particular formulaic cues to produce a concern. It cannot reconstruct a writing process or establish authorship."
+    },
+    {
+      "question": "Why not average the scores from several detectors?",
+      "answer": "Scores from tools that measure different signals or use different scales do not become more reliable when averaged. Use the explanations to identify a writing question you can actually evaluate."
+    },
+    {
+      "question": "Should I replace accurate technical terminology because it receives a highlight?",
+      "answer": "Not automatically. Keep terminology that is precise and necessary for the discipline; use the explanation to check whether the sentence has a clarity, rhythm or specificity problem."
+    },
+    {
+      "question": "Does the local checker work reliably for non-English drafts?",
+      "answer": "No. It is designed for English drafts, and its phrase and rhythm cues should not be applied as reliable methodology to other languages."
+    }
+  ]
+}
