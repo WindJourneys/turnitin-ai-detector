@@ -1,6 +1,7 @@
 {
   "title": "AI Detector Methodology: Signals, Scores & Limits",
   "description": "See how formulaic-writing signals produce a 0–100 score, why AI detectors disagree, what false flags mean, and how the free browser pre-check works.",
+  "dateModified": "2026-12-15",
   "h1": "AI detector methodology: what the score measures",
   "heroText": "AI-writing detectors estimate statistical and linguistic patterns in a draft; they do not prove who wrote it. This pre-check measures a small, disclosed set of formulaic-writing cues and turns them into a score with sentence-level revision cues. Turnitin AI Detector is an independent tool and is not affiliated with, endorsed by or officially connected to Turnitin.",
   "ctas": [

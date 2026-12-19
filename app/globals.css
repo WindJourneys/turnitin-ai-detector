@@ -36,8 +36,9 @@ a:hover { color: #091f22; }
 button { cursor: pointer; }
 button:focus-visible, a:focus-visible, summary:focus-visible, textarea:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
 h1, h2, h3, p { margin-top: 0; }
-h1, h2 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); color: var(--ink); text-wrap: balance; }
 p, li { text-wrap: pretty; }
+.ss-lead, .ss-hero-lead { max-inline-size: var(--ss-lead); text-wrap: balance; }
 img { max-width: 100%; }
 .skip-link { position: fixed; z-index: 100; left: 16px; top: 12px; transform: translateY(-160%); background: var(--highlight); color: var(--ink-deep); padding: 10px 18px; border-radius: var(--radius-s); font-weight: 700; }
 .skip-link:focus { transform: translateY(0); }
