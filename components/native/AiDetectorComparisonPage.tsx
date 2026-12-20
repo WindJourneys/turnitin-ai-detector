@@ -78,7 +78,7 @@ export function AiDetectorComparisonPage() {
           }
           if (section.id === "faq") {
             return (
-              <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <Section key={section.id} id={section.id} title={section.title} lead={<>{richInline(section.body)}</>}>
                 <Faq items={content.faq} />
               </Section>
             );
