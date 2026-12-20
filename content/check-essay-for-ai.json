@@ -1,0 +1,95 @@
+{
+  "title": "How to Check Your Essay for AI Before Submitting",
+  "description": "Run a private, browser-based AI-pattern pre-check on your essay, review sentence-level cues, revise and rescan, then export your notes.",
+  "h1": "Check Your Essay for AI Patterns Before Submitting",
+  "heroText": "Paste your essay into the preset checker below to review formulaic-writing patterns before you submit.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "essay-check",
+      "title": "Check this draft before you submit",
+      "body": "This checker is preset for an essay and has its own paste box here, so you can run a draft without leaving the page. Your analysis runs locally in your browser. The result is an independent local estimate, not a Turnitin result or a decision about academic misconduct."
+    },
+    {
+      "id": "three-steps",
+      "title": "Check and export your essay in three steps",
+      "body": "Use the result as a set of places to inspect, not as a verdict. You can revise your own writing and rescan it as an optional loop; the purpose is to improve clarity and preserve your voice, not to bypass detection.",
+      "items": [
+        {
+          "title": "Paste your draft",
+          "body": "Add a 20–2,500-word English draft to the visible input, or run the included essay preset. The text stays in your browser tab while it is checked."
+        },
+        {
+          "title": "Review the result",
+          "body": "Read the overall score, then inspect the sentence highlights and their explanations. Use the cue filters to focus on particular patterns instead of reacting only to the total."
+        },
+        {
+          "title": "Download your notes",
+          "body": "Export the plain-text report when you want a copy for your notes or tutor review. It contains the score, sentence findings, scoring explanation and draft."
+        }
+      ]
+    },
+    {
+      "id": "before-after",
+      "title": "See the same draft before and after revision",
+      "body": "Run the preset scan on the live tool to see its own passages, highlights and score. A useful edit addresses a specific writing weakness, such as a formulaic transition that adds nothing to the argument.",
+      "items": [
+        {
+          "title": "Before: stock transition",
+          "body": "“In conclusion, it is important to note that the findings were consistent.” A scan can highlight the stock phrasing and prompt the writer to state the point more directly."
+        },
+        {
+          "title": "After: direct statement",
+          "body": "“The findings were consistent across the interviews.” This version removes the formulaic opening while keeping the writer’s point intact. Rescan only after deciding that the edit improves the sentence; not every revision lowers a score."
+        }
+      ]
+    },
+    {
+      "id": "score-meaning",
+      "title": "What the score can and cannot show",
+      "body": "The 0–100 score summarizes visible formulaic patterns, including stock transitions, repeated openings, even sentence rhythm and repeated content words. These are clues for revision. The score cannot identify who wrote a passage, reproduce Turnitin’s analysis or prove academic misconduct. Careful human writing and clear ESL writing can also receive a high score."
+    },
+    {
+      "id": "manual-review",
+      "title": "Complete a human review before submitting",
+      "body": "Use the highlights after checking the substance of your essay. Keep the final decision with you as the writer, rather than rewriting solely to satisfy a detector.",
+      "items": [
+        {
+          "title": "Verify claims and citations",
+          "body": "Confirm that every factual claim is accurate, each citation is complete and every piece of evidence matches its source."
+        },
+        {
+          "title": "Read flagged sentences aloud",
+          "body": "Keep precise terminology and useful repetition. Revise only where a sentence obscures your meaning or no longer sounds like you."
+        },
+        {
+          "title": "Follow course rules",
+          "body": "Check your course’s AI policy and use any permitted tools only within those requirements."
+        },
+        {
+          "title": "Review the final draft yourself",
+          "body": "Read the complete submission for argument, evidence and flow, not just for the passages a detector highlighted."
+        }
+      ]
+    },
+    {
+      "id": "resources",
+      "title": "Related guides and tools",
+      "body": "For the general checker, return to the [AI detector home tool](/). To understand the technology behind detector scores, read [how AI detectors work](/how-ai-detectors-work/). If you wrote the draft yourself and want help reviewing false flags, see [Turnitin AI false positives](/turnitin-false-positives/). For the local signals, score bands and limits behind this pre-check, see the [methodology](/methodology/)."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Does a sentence highlight prove that AI wrote my essay?",
+      "answer": "No. It identifies a visible writing pattern and gives you a place to look. Human writers can produce the same patterns, and the highlight does not establish authorship."
+    },
+    {
+      "question": "Does a lower score guarantee that my school will accept the essay?",
+      "answer": "No. Acceptance depends on the work, course requirements and institutional review. A local pattern score cannot predict that decision."
+    },
+    {
+      "question": "Is the exported report an official Turnitin report?",
+      "answer": "No. It is a locally generated summary of this independent checker’s score and findings, with no affiliation to or endorsement by Turnitin."
+    }
+  ]
+}

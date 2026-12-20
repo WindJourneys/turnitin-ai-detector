@@ -9,6 +9,7 @@ import { ContactPage } from "./ContactPage";
 import { CookiesPage } from "./CookiesPage";
 import { MethodologyPage } from "./MethodologyPage";
 import { FalsePositivesPage } from "./FalsePositivesPage";
+import { CheckEssayForAiPage } from "./CheckEssayForAiPage";
 import { HowAiDetectorsWorkPage } from "./HowAiDetectorsWorkPage";
 import { AiDetectorComparisonPage } from "./AiDetectorComparisonPage";
 import { PricingPage } from "./PricingPage";
@@ -34,6 +35,7 @@ export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
   "/how-ai-detectors-work/": HowAiDetectorsWorkPage,
   "/ai-detector-comparison/": AiDetectorComparisonPage,
   "/turnitin-false-positives/": FalsePositivesPage,
+  "/check-essay-for-ai/": CheckEssayForAiPage,
   "/pricing/": PricingPage,
   "/privacy/": PrivacyPage,
   "/refund/": RefundPage,

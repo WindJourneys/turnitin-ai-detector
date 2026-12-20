@@ -251,6 +251,17 @@
       "navLabel": "AI detector comparison",
       "lastModified": "2026-12-19",
       "canonical": "/ai-detector-comparison/"
+    },
+    {
+      "path": "/check-essay-for-ai/",
+      "contentKey": "check-essay-for-ai",
+      "role": "tool_variant",
+      "title": "How to Check Your Essay for AI Before Submitting",
+      "description": "Run a private, browser-based AI-pattern pre-check on your essay, review sentence-level cues, revise and rescan, then export your notes.",
+      "index": true,
+      "navLabel": "Essay AI pre-check",
+      "lastModified": "2026-12-20",
+      "canonical": "/check-essay-for-ai/"
     }
   ],
   "nav": [
@@ -935,6 +946,10 @@
         {
           "label": "False Positives",
           "href": "/turnitin-false-positives/"
+        },
+        {
+          "label": "Essay AI pre-check",
+          "href": "/check-essay-for-ai/"
         },
         {
           "label": "How AI detectors work",

@@ -39,7 +39,7 @@
     {
       "id": "local-precheck",
       "title": "Cloud detectors versus this browser-local pre-check",
-      "body": "Cloud-based model detectors send a draft to a provider, where its trained model processes the text. Turnitin AI Detector instead offers a **disclosed browser-local formulaic-pattern pre-check**: your draft stays in your browser while local rules estimate formulaic style.\n\nThe result is an **independent estimate, not an official Turnitin result**, and it neither reproduces nor predicts an institutional report. For the exact local scoring signals and their limits, read the [methodology](/methodology/). When you are ready, paste **20–2,500 words** into [the checker](/#) and inspect its sentence-level cues."
+      "body": "Cloud-based model detectors send a draft to a provider, where its trained model processes the text. Turnitin AI Detector instead offers a **disclosed browser-local formulaic-pattern pre-check**: your draft stays in your browser while local rules estimate formulaic style.\n\nThe result is an **independent estimate, not an official Turnitin result**, and it neither reproduces nor predicts an institutional report. For the exact local scoring signals and their limits, read the [methodology](/methodology/). When you are ready, paste **20–2,500 words** into [the checker](/#) and inspect its sentence-level cues. For an essay-specific walkthrough with its own paste box on the page, follow the guide to [check your essay for AI patterns before submitting](/check-essay-for-ai/)."
     },
     {
       "id": "sources",
