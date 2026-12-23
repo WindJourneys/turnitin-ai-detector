@@ -180,6 +180,31 @@ export function MethodologyPage({ route }: { route: Route }) {
       ) : null}
       {guideSections.map((section, index) => {
         const visuals = sectionVisuals(section.id);
+        if (section.id === "score-bands") {
+          // Short lead copy beside the tall band-scale figure leaves an empty
+          // half-column; let the copy lead full-width above the figure instead.
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={<>{richInline(section.body)}</>} band={index % 2 === 1} aside={visuals.aside} />
+          );
+        }
+        if (section.id === "disagreement") {
+          // Split the 88-word paragraph into a lead plus scannable bullets;
+          // every sentence (and link) of the frozen copy is kept.
+          const sentences = section.body.split(/\. (?=[A-Z])/).flatMap((part, index, parts) =>
+            index < parts.length - 1 ? [`${part}.`] : [part],
+          );
+          const [first, ...rest] = sentences;
+          const comparison = rest.slice(0, 2);
+          const bullets = rest.slice(2);
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={comparison.join(" ")} band={index % 2 === 1} aside={visuals.aside}>
+              <p>{richInline(first)}</p>
+              <ul>
+                {bullets.map((sentence) => <li key={sentence}>{richInline(sentence)}</li>)}
+              </ul>
+            </Section>
+          );
+        }
         if (section.id === "limits") {
           const [intro, ...rest] = section.body.split(/(?<=\.)\s+/);
           const bullets = rest.slice(0, 2);
