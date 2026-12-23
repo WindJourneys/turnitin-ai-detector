@@ -136,6 +136,11 @@
       "id": "faq",
       "title": "Billing and refund questions",
       "body": "How first-month pricing, renewals, cancellations and refund requests work on paid plans."
+    },
+    {
+      "id": "turnitin-cost",
+      "title": "How Turnitin itself charges",
+      "body": "What Turnitin charges for its own AI detector, what third-party detectors cost, and when a free pre-check is enough."
     }
   ],
   "faq": [
@@ -154,6 +159,18 @@
     {
       "question": "How do refunds work?",
       "answer": "Payments are processed by Stripe, and card details are never stored on this site. If you believe a charge was made in error or need to request a refund, send your account email, purchase date and reason through the [contact page](/contact/). Eligibility and processing steps are set out in our [Refund Policy](/refund/)."
+    },
+    {
+      "question": "What does Turnitin itself charge for its AI detector?",
+      "answer": "Turnitin sells its AI writing detection to schools and institutions as part of a subscription, not to individual students. Students normally access it only through their school, so there is nothing to buy directly from Turnitin for personal pre-checks."
+    },
+    {
+      "question": "How much do third-party AI detectors cost?",
+      "answer": "Most third-party detectors use a free tier with a word limit and monthly plans in roughly the $5–$20 range. Here you can start with a free browser check for short drafts and only pay when you need full-length documents, file imports or PDF reports."
+    },
+    {
+      "question": "When is a free pre-check enough, and when does paying make sense?",
+      "answer": "A free browser-local pre-check is enough for early drafts and short essays, since it saves money and keeps your text on your device. Paying makes sense for final submissions when you need long documents, file uploads or exportable PDF reports — compare plans on accuracy, false-positive handling and refund policy before you commit."
     }
   ],
   "schema": {

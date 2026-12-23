@@ -21,7 +21,10 @@ export function PricingPage() {
   const plans = content.sections.find((section) => section.id === "plans")!;
   const comparison = content.sections.find((section) => section.id === "comparison")!;
   const faqIntro = content.sections.find((section) => section.id === "faq")!;
+  const turnitinCost = content.sections.find((section) => section.id === "turnitin-cost")!;
   const table = comparison.table as Table;
+  const billingFaq = content.faq?.slice(0, 4) ?? [];
+  const turnitinCostFaq = content.faq?.slice(4) ?? [];
   const comingSoon = (
     <span className="plan-coming" role="status" aria-label={ui.salesPaused}>{ui.comingSoon}</span>
   );
@@ -88,8 +91,11 @@ export function PricingPage() {
           </table>
         </div>
       </Section>
+      <Section id={turnitinCost.id} title={turnitinCost.title} lead={turnitinCost.body} band>
+        <Faq items={turnitinCostFaq} />
+      </Section>
       <Section id={faqIntro.id} title={faqIntro.title} lead={faqIntro.body}>
-        <Faq items={content.faq} />
+        <Faq items={billingFaq} />
       </Section>
     </main>
     <SiteFooter config={config as SiteConfig} />

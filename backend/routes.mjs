@@ -22,6 +22,7 @@ async function ensureDatabase(env) {
     CREATE TABLE IF NOT EXISTS scans (id TEXT PRIMARY KEY, user_key TEXT REFERENCES shipsite_users(user_key), title TEXT, words INTEGER NOT NULL, score INTEGER NOT NULL, created_at TEXT NOT NULL, client_request_id TEXT);
     CREATE INDEX IF NOT EXISTS idx_scans_user_created ON scans(user_key, created_at);
     CREATE TABLE IF NOT EXISTS shipsite_rate_limits (key TEXT PRIMARY KEY, window_start INTEGER NOT NULL, count INTEGER NOT NULL DEFAULT 0);
+    CREATE TABLE IF NOT EXISTS shipsite_oauth_states (state TEXT PRIMARY KEY, proof TEXT NOT NULL, expires_at TEXT NOT NULL);
   `);
   try { await env.DB.prepare("ALTER TABLE shipsite_events ADD COLUMN occurred_at TEXT").run(); } catch { /* column already exists */ }
   await env.DB.prepare("UPDATE shipsite_events SET occurred_at = created_at WHERE occurred_at IS NULL").run();
@@ -105,7 +106,20 @@ async function authRoute(request, env, url) {
   if (path === "/api/auth/google/start") {
     if (!id || !secret) return json({ error: "unavailable" }, 503);
     const state = crypto.randomUUID();
-    const stateCookie = `shipsite_oauth_state=${state}; Path=/; HttpOnly; SameSite=Lax;${production ? " Secure;" : ""} Max-Age=600`;
+    // One browser proof shared by every concurrent Google start; each attempt
+    // gets its own server-side state row bound to that proof, so a second
+    // start never overwrites the first attempt's validation.
+    let proof = cookie(request, "shipsite_oauth_proof");
+    if (!proof) proof = crypto.randomUUID();
+    let stateCookie = `shipsite_oauth_proof=${proof}; Path=/; HttpOnly; SameSite=Lax;${production ? " Secure;" : ""} Max-Age=600`;
+    if (env.DB) {
+      await ensureDatabase(env);
+      const expires = new Date(Date.now() + 600 * 1000).toISOString();
+      await env.DB.prepare("INSERT INTO shipsite_oauth_states (state, proof, expires_at) VALUES (?, ?, ?)").bind(state, proof, expires).run();
+      await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE expires_at <= ?").bind(new Date().toISOString()).run();
+    } else {
+      stateCookie = `shipsite_oauth_proof=${proof}; shipsite_oauth_state=${state}; Path=/; HttpOnly; SameSite=Lax;${production ? " Secure;" : ""} Max-Age=600`;
+    }
     const target = new URL("https://accounts.google.com/o/oauth2/v2/auth");
     target.searchParams.set("client_id", id);
     target.searchParams.set("redirect_uri", `${publicOrigin(env, request)}/api/auth/google/callback`);
@@ -116,9 +130,16 @@ async function authRoute(request, env, url) {
   }
   if (path === "/api/auth/google/callback") {
     const clean = () => new Response(null, { status: 302, headers: { location: "/?auth=failed", "cache-control": "no-store" } });
-    if (!id || !secret || url.searchParams.get("state") !== cookie(request, "shipsite_oauth_state")) return clean();
+    const state = url.searchParams.get("state");
+    const proof = cookie(request, "shipsite_oauth_proof");
     const code = url.searchParams.get("code");
-    if (!code || !env.DB) return clean();
+    if (!id || !secret || !state || !proof || !code || !env.DB) return clean();
+    // Atomic single-use consumption: the DELETE matches state, browser proof
+    // and expiry in one statement, so either callback order validates exactly
+    // once and a replayed or expired state is rejected before any exchange.
+    await ensureDatabase(env);
+    const consumed = await env.DB.prepare("DELETE FROM shipsite_oauth_states WHERE state = ? AND proof = ? AND expires_at > ?").bind(state, proof, new Date().toISOString()).run();
+    if (!consumed.meta || Number(consumed.meta.changes) < 1) return clean();
     try {
       const tokenResponse = await fetch("https://oauth2.googleapis.com/token", {
         method: "POST",
